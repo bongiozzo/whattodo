@@ -1,0 +1,24 @@
+# Mental models — configuration for `make mental-models` (text-forge).
+#
+# YAGNI decision (2026-11-29): Wave 1 (10 models) was created, reviewed, then
+# REJECTED and deleted. No model passed the honest test "does a recurring
+# reflect-consumer exist for this question?":
+#   - wtd-overview: covered by the public page https://text.sharedgoals.ru/p3-summary/
+#   - calling: Daily Compass uses recall only, never reflect — no consumer
+#   - ai / shared-goals: covered by the PRD (github.com/shared-goals/prd)
+#   - happiness, moments-of-happiness, routine, faith, perl, social-capital:
+#     ad-hoc questions answered by hindsight_reflect over live facts, no repeat use
+#
+# Infrastructure is KEPT (cheap, tested): this YAML + text-forge
+# scripts/hindsight-mental-models.py + `make mental-models`. Forks get the full
+# pipeline: dictionary -> ingest -> models -> refresh.
+#
+# How to add a model later (one at a time, with a justified consumer):
+#   - id: lowercase-hyphen, stable; source_query in Russian (matches the corpus)
+#   - tags: all_strict scope — refresh reads ONLY facts carrying ALL tags,
+#     e.g. [wtd, roots, current, concept:X] (roots+current isolate from session facts)
+#   - related_canons/anchors are service fields (review + wtd-refactor), never sent to API
+#   - content = index-style synthesis from corpus facts, NOT a replacement of the Text
+#   - `make mental-models` (preview) -> review -> `make mental-models APPLY=yes`
+
+models: []

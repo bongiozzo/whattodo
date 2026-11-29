@@ -1,0 +1,169 @@
+# Entity labels — resolution map WTD для стратегии Hindsight `wtd-primary`.
+#
+# Назначение: канонический словарь концептов/персон/проектов Текста «Что мне
+# делать?» — применяется при retain (enum-режим: экстрактор обязан мапить
+# упоминания на канонические значения из списка, вне списка отбрасывается;
+# tag: true — каждое значение становится тегом факта для жёсткого фильтра
+# recall). Description двуязычный: экстрактор пишет факты вперемешку RU/EN,
+# а fuzzy-resolution между языками не работает.
+#
+# Потребитель: patch-labels (my-hermes) мержит с приватным словарём и PATCH'ит
+# банк hermes (полной картой стратегий — REPLACE-семантика). Хранится здесь,
+# а не в text-forge: словарь принадлежит корпусу WTD.
+#
+# Правила (от авторского ревью 2026-11-27):
+# - значения канонические на языке Текста; термины о Тексте и людях — только
+#   из первоисточника; людей различать идентификаторами, не иерархией;
+# - широко известных людей (Достоевский, Франкл и т.п.) в словаре нет — их
+#   узнаёт модель и без словаря; словарь — для канонизации неоднозначного;
+# - семья (Настя, Антон) — в приватном словаре, не здесь;
+# - «вера» — общее значение, не отождествляется с «Символом веры»;
+# - ИИ / LLM / Агент — три разных канона (Текст их различает);
+# - Harness покрывает guardrails/контроль агента (один канон);
+# - добавление канона дорого (старые факты не перемаркируются), удаление
+#   бесплатно; перед FULL — авторское ревью (entity-labels-review.html).
+
+groups:
+- key: concept
+  description: Ключевые концепты Текста «Что мне делать?» (WTD). Для каждого упоминания концепта выбери каноническое значение
+    из списка независимо от языка (Russian/English) и формы написания. Если факт касается нескольких концептов — выбери все
+    подходящие. Если ни один не подходит — пропусти.
+  type: multi-values
+  tag: true
+  values:
+  - value: Общие Цели
+    description: Shared Goals, общая цель, платформа Shared Goals, sharedgoals, sharedgoals.ru — открытая обвязка пары Человек+ИИ,
+      коллективный сверхразум, платформа/instance/sg-node
+  - value: Счастье
+    description: happiness, состояние счастья, счастливая жизнь
+  - value: Момент Счастья
+    description: moments of happiness, моменты счастья, момент счастья, фиксация моментов
+  - value: Эмоциональный тон
+    description: emotional tone, уровень тона, шкала от -10 до +10
+  - value: Интегральный уровень счастья
+    description: happiness integral, integral happiness, интеграл по функции тона, качество жизни L, количественная оценка
+      счастья
+  - value: Пирог Счастья
+    description: happiness pie, pie of happiness — 50% генетика / 10% обстоятельства / 40% взгляд
+  - value: ПЭРЛ
+    description: Путь Этапов Развития Личности, PERL, этапы развития личности, уровни развития, кризисы развития
+  - value: Модель Андреева
+    description: количественная модель счастья Владимира Андреева, quantitative assessment of happiness, модель в одной статье
+  - value: Типы психологии
+    description: '4 типа психологии Юрьева: психология веры/воли/бессознательного/ума, types of psychology, psychology of
+      belief/will/unconscious/mind'
+  - value: MBTI
+    description: mbti, Myers-Briggs, INTJ, типы личности, интроверт/экстраверт
+  - value: Рутина
+    description: routine, рутина как болезнь, автоматизация рутины
+  - value: Обязанность
+    description: obligation, обязанность, точка опоры, долженствование, must
+  - value: Призвание
+    description: calling, vocation, предназначение
+  - value: Вера
+    description: 'faith, вера — общее значение: доверие, убеждённость (без отождествления с «верой в Бога» или «Символом веры»)'
+  - value: Разум
+    description: reason, mind, рациональное мышление
+  - value: Чувства
+    description: feelings, эмоции, бессознательное — в Тексте объединены
+  - value: Воля
+    description: will, сила воли
+  - value: Поток
+    description: flow, состояние потока, рабочий поток
+  - value: Евангельская система координат
+    description: evangelical frame of reference, евангельские принципы, система координат Текста
+  - value: Социальный капитал
+    description: social capital, рост социального капитала
+  - value: Умный город
+    description: smart city, умные города, цифровизация города
+  - value: Батарейка Азиза
+    description: battery, батарейка, ограниченные жизненные силы, ресурс человека
+  - value: Гомеостаз счастья
+    description: homeostasis, возвращение к базовому уровню счастья
+  - value: Harness
+    description: harness, обоюдный harness, рамки агента, ограничения агента, guardrails, контроль агента, правила агента
+  - value: Open Source
+    description: open source, opensource, открытый код, свободное ПО
+  - value: «Что мне делать?»
+    description: WTD, What to do, What Should I Do, Текст, whattodo, roots corpus — сам Текст/книга/проект
+  - value: YAGNI
+    description: You Aren't Gonna Need It — не забегать вперёд, простой важный шаг
+  - value: KISS
+    description: Keep It Simple, Stupid — самое очевидное решение
+  - value: DRY
+    description: Don't Repeat Yourself — принцип Текста, повторы и рефакторинг
+  - value: Любовь
+    description: love, любовь как труд (love as labor), любовь > формальная исполнимость
+  - value: ИИ
+    description: Искусственный Интеллект, artificial intelligence, AI — общее понятие
+  - value: LLM
+    description: large language model, языковая модель, LLM, GPT, Qwen — модель как таковая
+  - value: Агент
+    description: 'AI agent, ИИ-агент, агент, компаньон — действующий на базе ИИ субъект (не конкретный агент: Шаг/Hermes —
+      отдельные каноны)'
+- key: person
+  description: Люди Текста «Что мне делать?». Выбирай каноническое значение для каждого упоминания человека (имя, фамилия,
+    прозвище, английская транслитерация).
+  type: multi-values
+  tag: true
+  values:
+  - value: Сергей Поляков
+    description: Sergey, Serge Polyakov, Sergey Polyakov, Sergei, Сергей, bongiozzo, Душнила — соавтор, написавший основную
+      часть Текста, ведёт повествование от первого лица. Отличать от другого соавтора — Сергея (Сергеевича) Полякова
+  - value: Сергей Сергеевич Поляков
+    description: Сергей (Сергеевич) Поляков, zpss, соавтор Текста — другой человек, не Сергей Поляков (bongiozzo)
+  - value: Шаг
+    description: Shag, Shago, ShaGo, sg-shag, агент-компаньон Shared Goals
+  - value: Hermes
+    description: Hermes Agent, платформа/агент Hermes
+  - value: Владимир Андреев
+    description: Vladimir Andreev, автор количественной модели счастья
+  - value: Люда
+    description: Людмила, Людмила Полякова, liu_la, жена
+  - value: Павел Фролов
+    description: Pavel Frolov, pavelfrolov, РОББО, соавтор Текста
+  - value: Александр Петросян
+    description: Alexander Petrosyan, петросphotos, фотограф, соавтор Текста
+  - value: Владимир Лобачёв
+    description: Vladimir Lobachev, lobachev, IT-юрист, соавтор Текста
+  - value: Денис Струков
+    description: Denis Strukov, геоаналитика, Geointellect, соавтор Текста
+  - value: Денис Лунг
+    description: Denis Lung, mr_keyu, соавтор Текста
+  - value: Савва Сахиб
+    description: Savva Sahib, savvasahib, соавтор Текста
+  - value: Антон Лукашев
+    description: Anton Lukashev, gnezim, chez, Chez, соавтор Текста, systems engineer
+- key: project
+  description: Проекты, продукты и организации Текста. Технические имена — латиницей.
+  type: multi-values
+  tag: true
+  values:
+  - value: text-forge
+    description: Text Forge, sg-text-forge — сборка сайта/EPUB/ingest
+  - value: thunder-forge
+    description: Thunder Forge, TF, inference cluster
+  - value: Hindsight
+    description: Hindsight memory, память агента
+  - value: LiveLib
+    description: livelib, livelib.ru, книги и рецензии
+  - value: Obsidian
+    description: Obsidian vault, заметки
+  - value: OpenClaw
+    description: OpenClaw platform, платформа агентов
+  - value: Navidrome
+    description: Navidrome, Amperfy, музыкальный сервер
+  - value: Самара-Интернет
+    description: Samara-Internet, интернет-лаборатория 90-х, «Соединять людей — наша работа»
+  - value: «Я Здесь Живу»
+    description: Я Здесь Живу, I Live Here, приложение, флагман Цифрового Петербурга
+  - value: Цифровой Петербург
+    description: Digital Petersburg, городская экосистема сервисов
+  - value: GitHub
+    description: GitHub, открытый код, PR, репозитории — Open Source практика Текста
+  - value: Telegram
+    description: Telegram, канал Текста, бот, телеграм
+  - value: Microsoft
+    description: Microsoft, практика управления на основе цифры, работа Сергея
+  - value: Markdown
+    description: Markdown, форма подачи Текста, Obsidian-friendly формат

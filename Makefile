@@ -6,7 +6,7 @@
 #
 # Running `make` with no target shows this help (see `help` target below).
 
-.PHONY: all epub site serve clean help install publish obsidian ingest compass-update grammar books
+.PHONY: all epub site serve clean help install publish obsidian ingest mental-models compass-update grammar books
 .DEFAULT_GOAL := help
 
 TEXT_FORGE_DIR ?= ../text-forge
@@ -19,6 +19,8 @@ COMPASS_LOGOS_CONTEXT_REL ?= .hermes/skills/shared-goals/shared-goals/state/dail
 COMPASS_LOGOS_REMOTE_PATH ?= $(COMPASS_LOGOS_CONTEXT_REL)
 COMPASS_LOGOS_CONTEXT_PATH ?= $(HOME)/$(COMPASS_LOGOS_CONTEXT_REL)
 HINDSIGHT_WRAPPER ?= $(TEXT_FORGE_DIR)/scripts/hindsight-wtd-ingest-wrapper.py
+MENTAL_MODELS_SCRIPT ?= $(TEXT_FORGE_DIR)/scripts/hindsight-mental-models.py
+MENTAL_MODELS_FILE ?= $(CURDIR)/MentalModels.yaml
 HINDSIGHT_API_URL ?= http://localhost:8889
 HINDSIGHT_BANK ?= hermes
 HINDSIGHT_STRATEGY ?= wtd-primary
@@ -295,6 +297,21 @@ ingest: ## WTD -> Hindsight: delta after last ingest | vars: AFTER=<ref> / SINCE
 	if [ -n "$(LIMIT)" ]; then ARGS="$$ARGS --limit $(LIMIT)"; fi; \
 	echo "==> Hindsight $$MODE"; \
 	env -u VIRTUAL_ENV uv run python "$(HINDSIGHT_WRAPPER)" $$ARGS $(INGEST_EXTRA_ARGS)
+
+mental-models: ## MentalModels.yaml -> Hindsight mental models | vars: APPLY=yes to write (default: preview)
+	@if [ ! -f "$(MENTAL_MODELS_SCRIPT)" ]; then \
+		echo "Error: script not found: $(MENTAL_MODELS_SCRIPT)"; \
+		exit 1; \
+	fi
+	@if [ ! -f "$(MENTAL_MODELS_FILE)" ]; then \
+		echo "Error: models file not found: $(MENTAL_MODELS_FILE)"; \
+		exit 1; \
+	fi
+	@if [ "$(APPLY)" = "yes" ]; then MODE="live"; ARGS="--yes"; else MODE="preview"; ARGS=""; fi; \
+	echo "==> Mental models $$MODE"; \
+	env -u VIRTUAL_ENV uv run python "$(MENTAL_MODELS_SCRIPT)" \
+		--api-url $(HINDSIGHT_API_URL) --bank $(HINDSIGHT_BANK) \
+		--models "$(MENTAL_MODELS_FILE)" $$ARGS
 
 compass-update: ## Compass.md -> Shared Goals status/update | uses .env: SHARED_GOALS_API_BASE_URL, SHARED_GOALS_AGENT_KEY_ID, OBSIDIAN_VAULT_PATH, COMPASS_LOGOS_REMOTE, COMPASS_LOGOS_REMOTE_PATH
 	@if [ ! -f "$(COMPASS_SCRIPTS)/compass-update.py" ]; then \
