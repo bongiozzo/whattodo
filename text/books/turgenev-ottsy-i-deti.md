@@ -7,12 +7,6 @@ status: unread
 livelib_book: "https://www.livelib.ru/book/1012480325"
 ---
 
-Автор: Иван Тургенев
-
-Полка: Недочитанные
-
-Ссылка: [https://www.livelib.ru/book/1012480325](https://www.livelib.ru/book/1012480325)
-
 ## Цитаты
 
 ### 1 ^quote_1

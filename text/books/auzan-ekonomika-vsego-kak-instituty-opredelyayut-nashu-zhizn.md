@@ -3,16 +3,10 @@ title: "Экономика всего. Как институты определ�
 author: Александр Аузан
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: unread
 livelib_book: "https://www.livelib.ru/book/1004124394"
 ---
-
-Автор: Александр Аузан
-
-Полка: Недочитанные
-
-Ссылка: [https://www.livelib.ru/book/1004124394](https://www.livelib.ru/book/1004124394)
 
 ## Цитаты
 

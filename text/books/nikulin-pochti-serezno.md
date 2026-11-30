@@ -3,17 +3,11 @@ title: "Почти серьезно"
 author: Юрий Никулин
 tags:
   - book
-my_mark: 4
+my_mark: 8
 status: read
 livelib_book: "https://www.livelib.ru/book/1003208154"
 livelib_review: "https://www.livelib.ru/review/2997154"
 ---
-
-Автор: Юрий Никулин
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1003208154](https://www.livelib.ru/book/1003208154)
 
 ## Рецензия {#review}
 

@@ -3,13 +3,7 @@ title: "Стартап на миллиард. Пошаговое руковод�
 author: Максим Спиридонов, Вячеслав Макович
 tags:
   - book
-my_mark: 4
+my_mark: 8
 status: read
 livelib_book: "https://www.livelib.ru/book/1003633550"
 ---
-
-Автор: Максим Спиридонов, Вячеслав Макович
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1003633550](https://www.livelib.ru/book/1003633550)

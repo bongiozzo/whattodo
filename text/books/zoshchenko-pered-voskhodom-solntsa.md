@@ -3,19 +3,13 @@ title: "Перед восходом солнца"
 author: Михаил Зощенко
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 important: true
 weight: 40
 livelib_book: "https://www.livelib.ru/book/1002954997"
 livelib_review: "https://www.livelib.ru/review/5058298"
 ---
-
-Автор: Михаил Зощенко
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1002954997](https://www.livelib.ru/book/1002954997)
 
 ## В поисках ключей от Счастья {#review}
 

@@ -3,19 +3,13 @@ title: "Занимательная наркология"
 author: Андрей Макаревич
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 important: true
 weight: 350
 livelib_book: "https://www.livelib.ru/book/1000820821"
 livelib_review: "https://www.livelib.ru/review/3535819"
 ---
-
-Автор: Андрей Макаревич
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1000820821](https://www.livelib.ru/book/1000820821)
 
 ## О нарко-зависимостях и их причинах {#review}
 

@@ -7,12 +7,6 @@ status: read
 livelib_book: "https://www.livelib.ru/book/1000479622"
 ---
 
-Автор: Эдуард Успенский
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1000479622](https://www.livelib.ru/book/1000479622)
-
 ## Цитаты
 
 ### 1 ^quote_1

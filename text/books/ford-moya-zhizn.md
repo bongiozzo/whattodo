@@ -9,12 +9,6 @@ livelib_editions:
   - "https://www.livelib.ru/book/1001447196"
 ---
 
-Автор: Генри Форд
-
-Полка: Недочитанные
-
-Ссылка: [https://www.livelib.ru/book/1009172287](https://www.livelib.ru/book/1009172287)
-
 ## Цитаты
 
 ### 1 ^quote_1

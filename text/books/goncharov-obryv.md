@@ -7,12 +7,6 @@ status: unread
 livelib_book: "https://www.livelib.ru/book/1000120822"
 ---
 
-Автор: И. А. Гончаров
-
-Полка: Недочитанные
-
-Ссылка: [https://www.livelib.ru/book/1000120822](https://www.livelib.ru/book/1000120822)
-
 ## Цитаты
 
 ### 1 ^quote_1

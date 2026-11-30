@@ -3,17 +3,11 @@ title: "Неподведенные итоги"
 author: Эльдар Рязанов
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 livelib_book: "https://www.livelib.ru/book/1000356027"
 livelib_review: "https://www.livelib.ru/review/5220355"
 ---
-
-Автор: Эльдар Рязанов
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1000356027](https://www.livelib.ru/book/1000356027)
 
 ## Рецензия {#review}
 

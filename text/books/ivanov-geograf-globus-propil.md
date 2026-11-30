@@ -3,17 +3,11 @@ title: "Географ глобус пропил"
 author: Алексей Иванов
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 livelib_book: "https://www.livelib.ru/book/1001559581"
 livelib_review: "https://www.livelib.ru/review/3387328"
 ---
-
-Автор: Алексей Иванов
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1001559581](https://www.livelib.ru/book/1001559581)
 
 ## Рецензия {#review}
 

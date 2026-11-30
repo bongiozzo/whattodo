@@ -3,13 +3,7 @@ title: "Краткая история цивилизации в фотограф
 author: Евгений Водолазкин, Саша Гусов
 tags:
   - book
-my_mark: 2
+my_mark: 4
 status: read
 livelib_book: "https://www.livelib.ru/book/1007095369"
 ---
-
-Автор: Евгений Водолазкин, Саша Гусов
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1007095369](https://www.livelib.ru/book/1007095369)

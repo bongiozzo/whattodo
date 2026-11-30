@@ -7,12 +7,6 @@ status: unread
 livelib_book: "https://www.livelib.ru/book/1002729950"
 ---
 
-Автор: Владимир Орлов
-
-Полка: Недочитанные
-
-Ссылка: [https://www.livelib.ru/book/1002729950](https://www.livelib.ru/book/1002729950)
-
 ## Цитаты
 
 ### 1 ^quote_1

@@ -3,19 +3,13 @@ title: "Семь навыков высокоэффективных людей"
 author: Стивен Р. Кови, Шон Кови
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 important: true
 weight: 270
 livelib_book: "https://www.livelib.ru/book/1003055575"
 livelib_review: "https://www.livelib.ru/review/3792199"
 ---
-
-Автор: Стивен Р. Кови, Шон Кови
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1003055575](https://www.livelib.ru/book/1003055575)
 
 ## База целеполагания и личностного роста {#review}
 

@@ -3,13 +3,7 @@ title: "Сугубо доверительно. Посол в Вашингтон�
 author: Добрынин А.Ф.
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 livelib_book: "https://www.livelib.ru/book/1000388225"
 ---
-
-Автор: Добрынин А.Ф.
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1000388225](https://www.livelib.ru/book/1000388225)

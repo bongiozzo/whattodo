@@ -3,16 +3,10 @@ title: "Прогулки по Петербургу с Виктором Бузи�
 author: Наталья Перевезенцева
 tags:
   - book
-my_mark: 4
+my_mark: 8
 status: read
 livelib_book: "https://www.livelib.ru/book/1000977005"
 ---
-
-Автор: Наталья Перевезенцева
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1000977005](https://www.livelib.ru/book/1000977005)
 
 ## Цитаты
 

@@ -3,18 +3,12 @@ title: "О дивный новый мир"
 author: Олдос Хаксли
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 livelib_book: "https://www.livelib.ru/book/1004995033"
 livelib_editions:
   - "https://www.livelib.ru/book/1001267999"
 ---
-
-Автор: Олдос Хаксли
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1004995033](https://www.livelib.ru/book/1004995033)
 
 ## Цитаты
 

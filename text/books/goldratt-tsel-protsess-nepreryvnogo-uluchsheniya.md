@@ -3,19 +3,13 @@ title: "Цель. Процесс непрерывного улучшения"
 author: Элияху Голдратт, Джефф Кокс
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 important: true
 weight: 290
 livelib_book: "https://www.livelib.ru/book/1002805092"
 livelib_review: "https://www.livelib.ru/review/3908812"
 ---
-
-Автор: Элияху Голдратт, Джефф Кокс
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1002805092](https://www.livelib.ru/book/1002805092)
 
 ## Фокусировка и цифра в управлении {#review}
 

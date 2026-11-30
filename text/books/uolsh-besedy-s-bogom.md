@@ -6,9 +6,3 @@ tags:
 status: unread
 livelib_book: "https://www.livelib.ru/book/1000819811"
 ---
-
-Автор: Нил Доналд Уолш
-
-Полка: Недочитанные
-
-Ссылка: [https://www.livelib.ru/book/1000819811](https://www.livelib.ru/book/1000819811)

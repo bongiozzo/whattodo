@@ -3,17 +3,11 @@ title: "Проект «Борода»"
 author: Татьяна Дыбовская
 tags:
   - book
-my_mark: 4
+my_mark: 8
 status: read
 livelib_book: "https://www.livelib.ru/book/1017962035"
 livelib_review: "https://www.livelib.ru/review/6372058"
 ---
-
-Автор: Татьяна Дыбовская
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1017962035](https://www.livelib.ru/book/1017962035)
 
 ## Рецензия {#review}
 

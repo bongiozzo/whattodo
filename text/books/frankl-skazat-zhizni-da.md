@@ -3,7 +3,7 @@ title: "Сказать жизни «Да»: психолог в концлаге
 author: Виктор Франкл
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 important: true
 weight: 50
@@ -13,12 +13,6 @@ livelib_editions:
   - "https://www.livelib.ru/book/1005482422"
 livelib_review: "https://www.livelib.ru/review/4226059"
 ---
-
-Автор: Виктор Франкл
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1000225484](https://www.livelib.ru/book/1000225484)
 
 ## Важность ответа на вопрос о Смысле Жизни {#review}
 

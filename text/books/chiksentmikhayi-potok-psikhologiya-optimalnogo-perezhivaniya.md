@@ -3,19 +3,13 @@ title: "Поток. Психология оптимального пережив
 author: Михай Чиксентмихайи
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 important: true
 weight: 230
 livelib_book: "https://www.livelib.ru/book/1000898799"
 livelib_review: "https://www.livelib.ru/review/3879424"
 ---
-
-Автор: Михай Чиксентмихайи
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1000898799](https://www.livelib.ru/book/1000898799)
 
 ## Про следование Призванию с точки зрения психолога {#review}
 

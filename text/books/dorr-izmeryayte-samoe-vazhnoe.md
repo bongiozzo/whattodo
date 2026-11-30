@@ -3,19 +3,13 @@ title: "Измеряйте самое важное. Как Google, Intel и др
 author: Джон Дорр
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 important: true
 weight: 300
 livelib_book: "https://www.livelib.ru/book/1002908599"
 livelib_review: "https://www.livelib.ru/review/3937348"
 ---
-
-Автор: Джон Дорр
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1002908599](https://www.livelib.ru/book/1002908599)
 
 ## Цифра в управлении ИТ бизнеса {#review}
 

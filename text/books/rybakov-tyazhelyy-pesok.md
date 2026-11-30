@@ -7,12 +7,6 @@ status: wish
 livelib_book: "https://www.livelib.ru/book/1000443129"
 ---
 
-Автор: Анатолий Рыбаков
-
-Полка: Хочу прочитать
-
-Ссылка: [https://www.livelib.ru/book/1000443129](https://www.livelib.ru/book/1000443129)
-
 ## Цитаты
 
 ### 1 ^quote_1

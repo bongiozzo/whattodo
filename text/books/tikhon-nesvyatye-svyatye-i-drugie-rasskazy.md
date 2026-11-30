@@ -3,19 +3,13 @@ title: "\"Несвятые святые\" и другие рассказы"
 author: "Митрополит Тихон"
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 important: true
 weight: 140
 livelib_book: "https://www.livelib.ru/book/1003089869"
 livelib_review: "https://www.livelib.ru/review/6390922"
 ---
-
-Автор: Митрополит Тихон
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1003089869](https://www.livelib.ru/book/1003089869)
 
 ## Бытовые истории и мысли о православии {#review}
 

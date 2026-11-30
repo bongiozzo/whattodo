@@ -3,17 +3,11 @@ title: "Лев Толстой. Свободный человек"
 author: Павел Басинский
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 livelib_book: "https://www.livelib.ru/book/1010116129"
 livelib_review: "https://www.livelib.ru/review/5304760"
 ---
-
-Автор: Павел Басинский
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1010116129](https://www.livelib.ru/book/1010116129)
 
 ## Рецензия {#review}
 

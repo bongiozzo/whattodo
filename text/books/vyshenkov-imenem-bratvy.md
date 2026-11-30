@@ -3,17 +3,11 @@ title: "Именем братвы"
 author: Евгений Вышенков
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 livelib_book: "https://www.livelib.ru/book/1007649064"
 livelib_review: "https://www.livelib.ru/review/3634177"
 ---
-
-Автор: Евгений Вышенков
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1007649064](https://www.livelib.ru/book/1007649064)
 
 ## Рецензия {#review}
 

@@ -3,19 +3,13 @@ title: "Сила франчайзинга. Как компания РОББО п
 author: П. Фролов
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 important: true
 weight: 340
 livelib_book: "https://www.livelib.ru/book/1008738226"
 livelib_review: "https://www.livelib.ru/review/3682591"
 ---
-
-Автор: П. Фролов
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1008738226](https://www.livelib.ru/book/1008738226)
 
 ## Про будущее технологий и образования {#review}
 

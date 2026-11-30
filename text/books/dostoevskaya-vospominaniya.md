@@ -7,12 +7,6 @@ status: unread
 livelib_book: "https://www.livelib.ru/book/1000108016"
 ---
 
-Автор: А. Г. Достоевская
-
-Полка: Недочитанные
-
-Ссылка: [https://www.livelib.ru/book/1000108016](https://www.livelib.ru/book/1000108016)
-
 ## Цитаты
 
 ### 1 ^quote_1

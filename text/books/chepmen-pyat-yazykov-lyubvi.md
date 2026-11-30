@@ -3,19 +3,13 @@ title: "Пять языков любви"
 author: Гэри Чепмен
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 important: true
 weight: 200
 livelib_book: "https://www.livelib.ru/book/1000440333"
 livelib_review: "https://www.livelib.ru/review/3720607"
 ---
-
-Автор: Гэри Чепмен
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1000440333](https://www.livelib.ru/book/1000440333)
 
 ## Разные способы проявления Любви {#review}
 

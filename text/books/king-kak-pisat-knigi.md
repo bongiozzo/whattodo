@@ -3,17 +3,11 @@ title: "Как писать книги"
 author: Стивен Кинг
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 livelib_book: "https://www.livelib.ru/book/1006930180"
 livelib_review: "https://www.livelib.ru/review/4452449"
 ---
-
-Автор: Стивен Кинг
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1006930180](https://www.livelib.ru/book/1006930180)
 
 ## Рецензия {#review}
 

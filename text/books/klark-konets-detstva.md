@@ -7,12 +7,6 @@ status: wish
 livelib_book: "https://www.livelib.ru/book/1003224848"
 ---
 
-Автор: Артур Кларк
-
-Полка: Хочу прочитать
-
-Ссылка: [https://www.livelib.ru/book/1003224848](https://www.livelib.ru/book/1003224848)
-
 ## Цитаты
 
 ### 1 ^quote_1

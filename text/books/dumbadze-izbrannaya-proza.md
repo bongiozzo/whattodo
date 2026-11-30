@@ -6,9 +6,3 @@ tags:
 status: wish
 livelib_book: "https://www.livelib.ru/book/1000601810"
 ---
-
-Автор: Нодар Думбадзе
-
-Полка: Хочу прочитать
-
-Ссылка: [https://www.livelib.ru/book/1000601810](https://www.livelib.ru/book/1000601810)

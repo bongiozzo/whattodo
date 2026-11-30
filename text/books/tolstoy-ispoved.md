@@ -3,19 +3,13 @@ title: "Исповедь"
 author: Лев Толстой
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 livelib_book: "https://www.livelib.ru/book/1000986416"
 livelib_editions:
   - "https://www.livelib.ru/book/1004631490"
 livelib_review: "https://www.livelib.ru/review/5033995"
 ---
-
-Автор: Лев Толстой
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1000986416](https://www.livelib.ru/book/1000986416)
 
 ## Рецензия {#review}
 

@@ -3,19 +3,13 @@ title: "Не оторваться! Почему наш мозг любит вс�
 author: Адам Алтер
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 important: true
 weight: 360
 livelib_book: "https://www.livelib.ru/book/1002986342"
 livelib_review: "https://www.livelib.ru/review/3938821"
 ---
-
-Автор: Адам Алтер
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1002986342](https://www.livelib.ru/book/1002986342)
 
 ## О поведенческих зависимостях {#review}
 

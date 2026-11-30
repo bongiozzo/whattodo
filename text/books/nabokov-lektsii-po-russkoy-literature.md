@@ -3,17 +3,11 @@ title: "Лекции по русской литературе"
 author: Владимир Набоков
 tags:
   - book
-my_mark: 4
+my_mark: 8
 status: read
 livelib_book: "https://www.livelib.ru/book/1002637577"
 livelib_review: "https://www.livelib.ru/review/5057389"
 ---
-
-Автор: Владимир Набоков
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1002637577](https://www.livelib.ru/book/1002637577)
 
 ## Рецензия {#review}
 

@@ -3,19 +3,13 @@ title: "Искусственный интеллект. Возможные пут
 author: Ник Бостром
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 important: true
 weight: 330
 livelib_book: "https://www.livelib.ru/book/1001459912"
 livelib_review: "https://www.livelib.ru/review/4606844"
 ---
-
-Автор: Ник Бостром
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1001459912](https://www.livelib.ru/book/1001459912)
 
 ## Перспективы развития Искусственного Интеллекта {#review}
 

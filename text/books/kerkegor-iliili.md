@@ -7,12 +7,6 @@ status: unread
 livelib_book: "https://www.livelib.ru/book/1000488078"
 ---
 
-Автор: Сёрен Кьеркегор
-
-Полка: Недочитанные
-
-Ссылка: [https://www.livelib.ru/book/1000488078](https://www.livelib.ru/book/1000488078)
-
 ## Цитаты
 
 ### 1 ^quote_1

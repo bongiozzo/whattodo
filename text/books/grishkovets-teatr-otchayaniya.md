@@ -3,19 +3,13 @@ title: "Театр отчаяния. Отчаянный театр"
 author: Евгений Гришковец
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 important: true
 weight: 210
 livelib_book: "https://www.livelib.ru/book/1002802989"
 livelib_review: "https://www.livelib.ru/review/3730660"
 ---
-
-Автор: Евгений Гришковец
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1002802989](https://www.livelib.ru/book/1002802989)
 
 ## Про следование своему Призванию {#review}
 

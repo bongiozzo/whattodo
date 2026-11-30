@@ -3,17 +3,11 @@ title: "Что нам делать, чтобы жить счастливо"
 author: Геральд Иванович Мацепура
 tags:
   - book
-my_mark: 4
+my_mark: 8
 status: unread
 livelib_book: "https://www.livelib.ru/book/1011652508"
 livelib_review: "https://www.livelib.ru/review/5241073"
 ---
-
-Автор: Геральд Иванович Мацепура
-
-Полка: Недочитанные
-
-Ссылка: [https://www.livelib.ru/book/1011652508](https://www.livelib.ru/book/1011652508)
 
 ## Рецензия {#review}
 

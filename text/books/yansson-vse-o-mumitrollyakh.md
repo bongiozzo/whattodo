@@ -10,12 +10,6 @@ livelib_editions:
   - "https://www.livelib.ru/book/1000298626"
 ---
 
-Автор: Туве Янссон
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1000015451](https://www.livelib.ru/book/1000015451)
-
 ## Цитаты
 
 ### 1 ^quote_1

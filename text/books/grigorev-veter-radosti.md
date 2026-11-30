@@ -3,19 +3,13 @@ title: "Ветер Радости. Три дня в лунном свете"
 author: Григорий Григорьев
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 important: true
 weight: 120
 livelib_book: "https://www.livelib.ru/book/1009919548"
 livelib_review: "https://www.livelib.ru/review/5065204"
 ---
-
-Автор: Григорий Григорьев
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1009919548](https://www.livelib.ru/book/1009919548)
 
 ## Перечитывание Булгакова вместе с Григорьевым {#review}
 

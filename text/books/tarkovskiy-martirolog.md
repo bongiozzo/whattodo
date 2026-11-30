@@ -7,12 +7,6 @@ status: unread
 livelib_book: "https://www.livelib.ru/book/1000328886"
 ---
 
-Автор: Андрей Тарковский
-
-Полка: Недочитанные
-
-Ссылка: [https://www.livelib.ru/book/1000328886](https://www.livelib.ru/book/1000328886)
-
 ## Цитаты
 
 ### 1 ^quote_1

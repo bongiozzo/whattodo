@@ -3,17 +3,11 @@ title: "Краткая история всего"
 author: Кен Уилбер
 tags:
   - book
-my_mark: 4
+my_mark: 8
 status: unread
 livelib_book: "https://www.livelib.ru/book/1002972881"
 livelib_review: "https://www.livelib.ru/review/4103959"
 ---
-
-Автор: Кен Уилбер
-
-Полка: Недочитанные
-
-Ссылка: [https://www.livelib.ru/book/1002972881](https://www.livelib.ru/book/1002972881)
 
 ## Рецензия {#review}
 

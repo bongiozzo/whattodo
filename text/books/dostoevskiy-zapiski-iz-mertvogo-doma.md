@@ -7,12 +7,6 @@ status: unread
 livelib_book: "https://www.livelib.ru/book/1000713088"
 ---
 
-Автор: Фёдор Достоевский
-
-Полка: Недочитанные
-
-Ссылка: [https://www.livelib.ru/book/1000713088](https://www.livelib.ru/book/1000713088)
-
 ## Цитаты
 
 ### 1 ^quote_1

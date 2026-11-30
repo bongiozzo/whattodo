@@ -3,17 +3,11 @@ title: "Дорога"
 author: Георгий Бабат
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 livelib_book: "https://www.livelib.ru/book/1007575387"
 livelib_review: "https://www.livelib.ru/review/3035584"
 ---
-
-Автор: Георгий Бабат
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1007575387](https://www.livelib.ru/book/1007575387)
 
 ## Рецензия {#review}
 

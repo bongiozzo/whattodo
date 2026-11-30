@@ -3,19 +3,13 @@ title: "Искусство любить"
 author: Эрих Фромм
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 important: true
 weight: 190
 livelib_book: "https://www.livelib.ru/book/1002524734"
 livelib_review: "https://www.livelib.ru/review/2985526"
 ---
-
-Автор: Эрих Фромм
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1002524734](https://www.livelib.ru/book/1002524734)
 
 ## Анализ чувства Любви {#review}
 

@@ -3,7 +3,7 @@ title: "Родная речь. Уроки изящной словесности"
 author: Петр Вайль, Александр Генис
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 important: true
 weight: 70
@@ -14,12 +14,6 @@ livelib_editions:
   - "https://www.livelib.ru/book/1010123266"
 livelib_review: "https://www.livelib.ru/review/6390886"
 ---
-
-Автор: Петр Вайль, Александр Генис
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1001474484](https://www.livelib.ru/book/1001474484)
 
 ## Ликбез по русской литературе и истории {#review}
 

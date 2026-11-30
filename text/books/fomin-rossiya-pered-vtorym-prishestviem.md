@@ -8,12 +8,6 @@ livelib_book: "https://www.livelib.ru/book/1000194594"
 livelib_review: "https://www.livelib.ru/review/3060850"
 ---
 
-Автор: Сергей Фомин
-
-Полка: Недочитанные
-
-Ссылка: [https://www.livelib.ru/book/1000194594](https://www.livelib.ru/book/1000194594)
-
 ## Рецензия {#review}
 
 В начале книги отметил, что архивные цитаты и опасения 150 летней давности созвучны мыслям и опасениям нашего времени.

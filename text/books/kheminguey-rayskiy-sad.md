@@ -7,12 +7,6 @@ status: unread
 livelib_book: "https://www.livelib.ru/book/1000417324"
 ---
 
-Автор: Эрнест Хемингуэй
-
-Полка: Недочитанные
-
-Ссылка: [https://www.livelib.ru/book/1000417324](https://www.livelib.ru/book/1000417324)
-
 ## Цитаты
 
 ### 1 ^quote_1

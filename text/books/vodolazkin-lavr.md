@@ -3,19 +3,13 @@ title: "Лавр"
 author: Евгений Водолазкин
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 important: true
 weight: 160
 livelib_book: "https://www.livelib.ru/book/1003814566"
 livelib_review: "https://www.livelib.ru/review/3923053"
 ---
-
-Автор: Евгений Водолазкин
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1003814566](https://www.livelib.ru/book/1003814566)
 
 ## Художественно про центричность — Бог или Я {#review}
 

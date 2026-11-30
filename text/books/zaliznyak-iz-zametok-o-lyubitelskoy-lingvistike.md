@@ -3,17 +3,11 @@ title: "Из заметок о любительской лингвистике"
 author: Андрей Зализняк
 tags:
   - book
-my_mark: 4
+my_mark: 8
 status: read
 livelib_book: "https://www.livelib.ru/book/1008448306"
 livelib_review: "https://www.livelib.ru/review/6469339"
 ---
-
-Автор: Андрей Зализняк
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1008448306](https://www.livelib.ru/book/1008448306)
 
 ## Познавательно о войнах академиков {#review}
 

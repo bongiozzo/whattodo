@@ -7,12 +7,6 @@ status: wish
 livelib_book: "https://www.livelib.ru/book/1007502808"
 ---
 
-Автор: Леон Виндшайд
-
-Полка: Хочу прочитать
-
-Ссылка: [https://www.livelib.ru/book/1007502808](https://www.livelib.ru/book/1007502808)
-
 ## Цитаты
 
 ### 1 ^quote_1

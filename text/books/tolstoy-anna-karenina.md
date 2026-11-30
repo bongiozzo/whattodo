@@ -7,12 +7,6 @@ status: unread
 livelib_book: "https://www.livelib.ru/book/1000430337"
 ---
 
-Автор: Лев Толстой
-
-Полка: Недочитанные
-
-Ссылка: [https://www.livelib.ru/book/1000430337](https://www.livelib.ru/book/1000430337)
-
 ## Цитаты
 
 ### 1 ^quote_1

@@ -3,17 +3,11 @@ title: "Я - Оззи. Всё, что мне удалось вспомнить"
 author: Крис Айрс, Оззи Осборн
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 livelib_book: "https://www.livelib.ru/book/1002797200"
 livelib_review: "https://www.livelib.ru/review/3752326"
 ---
-
-Автор: Крис Айрс, Оззи Осборн
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1002797200](https://www.livelib.ru/book/1002797200)
 
 ## Рецензия {#review}
 

@@ -3,17 +3,11 @@ title: "Мои путешествия"
 author: Федор Конюхов
 tags:
   - book
-my_mark: 4
+my_mark: 8
 status: read
 livelib_book: "https://www.livelib.ru/book/1001111195"
 livelib_review: "https://www.livelib.ru/review/3060793"
 ---
-
-Автор: Федор Конюхов
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1001111195](https://www.livelib.ru/book/1001111195)
 
 ## Рецензия {#review}
 

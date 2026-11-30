@@ -3,7 +3,7 @@ title: "Письма Баламута"
 author: Клайв С. Льюис
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 important: true
 weight: 130
@@ -13,12 +13,6 @@ livelib_editions:
   - "https://www.livelib.ru/book/1000327729"
 livelib_review: "https://www.livelib.ru/review/5738980"
 ---
-
-Автор: Клайв С. Льюис
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1001290747](https://www.livelib.ru/book/1001290747)
 
 ## Гениальный формат рассуждений о важном {#review}
 

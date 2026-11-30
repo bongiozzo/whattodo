@@ -3,19 +3,13 @@ title: "Не могу, Господи, жить без Тебя! Книга о �
 author: митрополит Антоний Сурожский
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 important: true
 weight: 150
 livelib_book: "https://www.livelib.ru/book/1008653314"
 livelib_review: "https://www.livelib.ru/review/5900392"
 ---
-
-Автор: митрополит Антоний Сурожский
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1008653314](https://www.livelib.ru/book/1008653314)
 
 ## Практическая книга о молитве {#review}
 

@@ -3,7 +3,7 @@ title: "Что делать если… 2. Продолжение полюбив
 author: Людмила Петрановская
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 important: true
 weight: 100
@@ -12,12 +12,6 @@ livelib_editions:
   - "https://www.livelib.ru/book/1000777860"
 livelib_review: "https://www.livelib.ru/review/4201003"
 ---
-
-Автор: Людмила Петрановская
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1003212127](https://www.livelib.ru/book/1003212127)
 
 ## Практическое пособие рассуждений о важном вместе с детьми {#review}
 

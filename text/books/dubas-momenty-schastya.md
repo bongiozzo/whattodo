@@ -10,12 +10,6 @@ livelib_book: "https://www.livelib.ru/book/1003047920"
 livelib_review: "https://www.livelib.ru/review/3575245"
 ---
 
-Автор: Алекс Дубас
-
-Полка: Недочитанные
-
-Ссылка: [https://www.livelib.ru/book/1003047920](https://www.livelib.ru/book/1003047920)
-
 ## Много счастья без занудства {#review}
 
 Странно, что рецензия только одна

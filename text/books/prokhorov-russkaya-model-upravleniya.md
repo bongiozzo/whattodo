@@ -3,19 +3,13 @@ title: "Русская модель управления"
 author: Александр Прохоров
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 important: true
 weight: 240
 livelib_book: "https://www.livelib.ru/book/1001118351"
 livelib_review: "https://www.livelib.ru/review/3093508"
 ---
-
-Автор: Александр Прохоров
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1001118351](https://www.livelib.ru/book/1001118351)
 
 ## Про экономику и Россию {#review}
 

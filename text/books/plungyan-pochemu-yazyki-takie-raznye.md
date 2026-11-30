@@ -3,15 +3,9 @@ title: "Почему языки такие разные"
 author: Владимир Плунгян
 tags:
   - book
-status: wish
+status: reading
 livelib_book: "https://www.livelib.ru/book/1000465750"
 ---
-
-Автор: Владимир Плунгян
-
-Полка: Хочу прочитать
-
-Ссылка: [https://www.livelib.ru/book/1000465750](https://www.livelib.ru/book/1000465750)
 
 ## Цитаты
 

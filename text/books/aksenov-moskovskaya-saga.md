@@ -7,12 +7,6 @@ status: wish
 livelib_book: "https://www.livelib.ru/book/1000444845"
 ---
 
-Автор: Василий Аксёнов
-
-Полка: Хочу прочитать
-
-Ссылка: [https://www.livelib.ru/book/1000444845](https://www.livelib.ru/book/1000444845)
-
 ## Цитаты
 
 ### 1 ^quote_1

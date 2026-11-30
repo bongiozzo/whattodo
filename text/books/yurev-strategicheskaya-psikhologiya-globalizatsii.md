@@ -3,19 +3,13 @@ title: "Стратегическая психология глобализаци
 author: Александр Юрьев
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 important: true
 weight: 30
 livelib_book: "https://www.livelib.ru/book/1001128870"
 livelib_review: "https://www.livelib.ru/review/4165063"
 ---
-
-Автор: Александр Юрьев
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1001128870](https://www.livelib.ru/book/1001128870)
 
 ## Про человеческий капитал {#review}
 

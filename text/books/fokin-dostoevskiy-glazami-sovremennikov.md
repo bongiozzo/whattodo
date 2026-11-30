@@ -3,17 +3,11 @@ title: "Достоевский глазами современников"
 author: Павел Фокин
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 livelib_book: "https://www.livelib.ru/book/1001534213"
 livelib_review: "https://www.livelib.ru/review/3593419"
 ---
-
-Автор: Павел Фокин
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1001534213](https://www.livelib.ru/book/1001534213)
 
 ## Рецензия {#review}
 

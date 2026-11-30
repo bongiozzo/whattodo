@@ -3,17 +3,11 @@ title: "Святой против Льва. Иоанн Кронштадтски�
 author: Павел Басинский
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 livelib_book: "https://www.livelib.ru/book/1007434216"
 livelib_review: "https://www.livelib.ru/review/5304733"
 ---
-
-Автор: Павел Басинский
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1007434216](https://www.livelib.ru/book/1007434216)
 
 ## Рецензия {#review}
 

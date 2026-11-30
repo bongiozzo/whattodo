@@ -3,16 +3,10 @@ title: "О чем молчит печень. Как уловить сигнал�
 author: Сергей Вялов
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 livelib_book: "https://www.livelib.ru/book/1003965301"
 ---
-
-Автор: Сергей Вялов
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1003965301](https://www.livelib.ru/book/1003965301)
 
 ## Цитаты
 

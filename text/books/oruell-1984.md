@@ -3,16 +3,10 @@ title: "1984"
 author: Джордж Оруэлл
 tags:
   - book
-my_mark: 4
+my_mark: 8
 status: read
 livelib_book: "https://www.livelib.ru/book/1007684998"
 ---
-
-Автор: Джордж Оруэлл
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1007684998](https://www.livelib.ru/book/1007684998)
 
 ## Цитаты
 

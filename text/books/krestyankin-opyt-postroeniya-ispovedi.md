@@ -6,9 +6,3 @@ tags:
 status: unread
 livelib_book: "https://www.livelib.ru/book/1002032641"
 ---
-
-Автор: Иоанн Крестьянкин, архимадрит
-
-Полка: Недочитанные
-
-Ссылка: [https://www.livelib.ru/book/1002032641](https://www.livelib.ru/book/1002032641)

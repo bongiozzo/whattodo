@@ -10,12 +10,6 @@ livelib_editions:
   - "https://www.livelib.ru/book/1009344658"
 ---
 
-Автор: Александр Генис
-
-Полка: Недочитанные
-
-Ссылка: [https://www.livelib.ru/book/1003527545](https://www.livelib.ru/book/1003527545)
-
 ## Цитаты
 
 ### 1 ^quote_1

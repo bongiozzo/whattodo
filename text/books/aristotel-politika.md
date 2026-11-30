@@ -7,12 +7,6 @@ status: wish
 livelib_book: "https://www.livelib.ru/book/1000019230"
 ---
 
-Автор: Аристотель
-
-Полка: Хочу прочитать
-
-Ссылка: [https://www.livelib.ru/book/1000019230](https://www.livelib.ru/book/1000019230)
-
 ## Цитаты
 
 ### 1 ^quote_1

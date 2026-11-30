@@ -3,19 +3,13 @@ title: "Чагин"
 author: Евгений Водолазкин
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 important: true
 weight: 180
 livelib_book: "https://www.livelib.ru/book/1007537842"
 livelib_review: "https://www.livelib.ru/review/4403090"
 ---
-
-Автор: Евгений Водолазкин
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1007537842](https://www.livelib.ru/book/1007537842)
 
 ## Сохранить себя... {#review}
 

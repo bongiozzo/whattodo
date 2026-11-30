@@ -3,19 +3,13 @@ title: "Лекции по истории древней церкви. В 4 то�
 author: Василий Болотов
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 important: true
 weight: 250
 livelib_book: "https://www.livelib.ru/book/1000540454"
 livelib_review: "https://www.livelib.ru/review/5043412"
 ---
-
-Автор: Василий Болотов
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1000540454](https://www.livelib.ru/book/1000540454)
 
 ## История церкви на основе фактов {#review}
 

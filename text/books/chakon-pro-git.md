@@ -3,17 +3,11 @@ title: "Pro Git"
 author: Скотт Чакон, Бен Штрауб
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 livelib_book: "https://www.livelib.ru/book/1001502890"
 livelib_review: "https://www.livelib.ru/review/5457061"
 ---
-
-Автор: Скотт Чакон, Бен Штрауб
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1001502890](https://www.livelib.ru/book/1001502890)
 
 ## Рецензия {#review}
 

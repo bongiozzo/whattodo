@@ -3,13 +3,7 @@ title: "Поймай меня, если сможешь. Реальная ист�
 author: Фрэнк Уильям Абигнейл, Стэн Реддинг
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 livelib_book: "https://www.livelib.ru/book/1002106176"
 ---
-
-Автор: Фрэнк Уильям Абигнейл, Стэн Реддинг
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1002106176](https://www.livelib.ru/book/1002106176)

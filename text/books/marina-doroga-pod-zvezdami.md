@@ -3,17 +3,11 @@ title: "Дорога под звездами: О чем мне поведал М
 author: Казарина Марина
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 livelib_book: "https://www.livelib.ru/book/1008703420"
 livelib_review: "https://www.livelib.ru/review/3603013"
 ---
-
-Автор: Казарина Марина
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1008703420](https://www.livelib.ru/book/1008703420)
 
 ## Рецензия {#review}
 

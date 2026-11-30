@@ -6,9 +6,3 @@ tags:
 status: read
 livelib_book: "https://www.livelib.ru/book/1002571588"
 ---
-
-Автор: Андрей Усачёв, Алёша Дмитриев
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1002571588](https://www.livelib.ru/book/1002571588)

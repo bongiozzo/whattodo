@@ -7,12 +7,6 @@ status: read
 livelib_book: "https://www.livelib.ru/book/1000038942"
 ---
 
-Автор: Туве Янссон
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1000038942](https://www.livelib.ru/book/1000038942)
-
 ## Цитаты
 
 ### 1 ^quote_1

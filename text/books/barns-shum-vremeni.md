@@ -3,17 +3,11 @@ title: "Шум времени"
 author: Джулиан Барнс
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 livelib_book: "https://www.livelib.ru/book/1002275302"
 livelib_review: "https://www.livelib.ru/review/4473476"
 ---
-
-Автор: Джулиан Барнс
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1002275302](https://www.livelib.ru/book/1002275302)
 
 ## Рецензия {#review}
 

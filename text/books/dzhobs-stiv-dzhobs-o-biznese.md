@@ -7,12 +7,6 @@ status: unread
 livelib_book: "https://www.livelib.ru/book/1000716658"
 ---
 
-Автор: Стив Джобс
-
-Полка: Недочитанные
-
-Ссылка: [https://www.livelib.ru/book/1000716658](https://www.livelib.ru/book/1000716658)
-
 ## Цитаты
 
 ### 1 ^quote_1

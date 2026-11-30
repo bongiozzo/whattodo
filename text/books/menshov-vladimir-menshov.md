@@ -6,9 +6,3 @@ tags:
 status: wish
 livelib_book: "https://www.livelib.ru/book/1008984046"
 ---
-
-Автор: Владимир Меньшов
-
-Полка: Хочу прочитать
-
-Ссылка: [https://www.livelib.ru/book/1008984046](https://www.livelib.ru/book/1008984046)

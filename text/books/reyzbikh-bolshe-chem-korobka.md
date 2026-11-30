@@ -3,13 +3,7 @@ title: "Больше, чем коробка. О безграничном пот�
 author: Екатерина Рейзбих
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 livelib_book: "https://www.livelib.ru/book/1006701829"
 ---
-
-Автор: Екатерина Рейзбих
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1006701829](https://www.livelib.ru/book/1006701829)

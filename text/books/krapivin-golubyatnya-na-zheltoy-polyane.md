@@ -6,9 +6,3 @@ tags:
 status: unread
 livelib_book: "https://www.livelib.ru/book/1002607502"
 ---
-
-Автор: Владислав Крапивин
-
-Полка: Недочитанные
-
-Ссылка: [https://www.livelib.ru/book/1002607502](https://www.livelib.ru/book/1002607502)

@@ -3,17 +3,11 @@ title: "Ключевые идеи книги: Умри по нулям. Как �
 author: Bill Perkins
 tags:
   - book
-my_mark: 4
+my_mark: 8
 status: read
 livelib_book: "https://www.livelib.ru/book/1007548783"
 livelib_review: "https://www.livelib.ru/review/3640978"
 ---
-
-Автор: Bill Perkins
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1007548783](https://www.livelib.ru/book/1007548783)
 
 ## Рецензия {#review}
 

@@ -3,17 +3,11 @@ title: "Довлатов и окрестности"
 author: Александр Генис
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 livelib_book: "https://www.livelib.ru/book/1001651792"
 livelib_review: "https://www.livelib.ru/review/4338980"
 ---
-
-Автор: Александр Генис
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1001651792](https://www.livelib.ru/book/1001651792)
 
 ## Рецензия {#review}
 

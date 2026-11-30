@@ -3,17 +3,11 @@ title: "The Samarsky Yard. Самарский двор"
 author: Шиманн Йорн, Вейрс Отто, Рэнд Лариса Арарипе
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 livelib_book: "https://www.livelib.ru/book/1007902828"
 livelib_review: "https://www.livelib.ru/review/3871987"
 ---
-
-Автор: Шиманн Йорн, Вейрс Отто, Рэнд Лариса Арарипе
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1007902828](https://www.livelib.ru/book/1007902828)
 
 ## Рецензия {#review}
 

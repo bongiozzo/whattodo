@@ -3,17 +3,11 @@ title: "Ягоды"
 author: Роман Михайлов
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 livelib_book: "https://www.livelib.ru/book/1003527531"
 livelib_review: "https://www.livelib.ru/review/4208659"
 ---
-
-Автор: Роман Михайлов
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1003527531](https://www.livelib.ru/book/1003527531)
 
 ## Рецензия {#review}
 

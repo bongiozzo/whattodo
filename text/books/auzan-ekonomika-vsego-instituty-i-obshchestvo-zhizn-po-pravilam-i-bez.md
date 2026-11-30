@@ -3,19 +3,13 @@ title: "Экономика всего. Институты и общество: �
 author: Александр Аузан
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 important: true
 weight: 370
 livelib_book: "https://www.livelib.ru/book/1013573767"
 livelib_review: "https://www.livelib.ru/review/6428686"
 ---
-
-Автор: Александр Аузан
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1013573767](https://www.livelib.ru/book/1013573767)
 
 ## Про экономику всего, но что дальше? {#review}
 

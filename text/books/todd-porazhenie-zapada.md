@@ -3,19 +3,13 @@ title: "Поражение Запада"
 author: Эмманюэль Тодд
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 important: true
 weight: 260
 livelib_book: "https://www.livelib.ru/book/1010580743"
 livelib_review: "https://www.livelib.ru/review/5545582"
 ---
-
-Автор: Эмманюэль Тодд
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1010580743](https://www.livelib.ru/book/1010580743)
 
 ## Про ситуацию и перспективы Запада {#review}
 

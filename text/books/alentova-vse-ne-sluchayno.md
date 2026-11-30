@@ -3,17 +3,11 @@ title: "Всё не случайно"
 author: Вера Алентова
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 livelib_book: "https://www.livelib.ru/book/1007056054"
 livelib_review: "https://www.livelib.ru/review/5168533"
 ---
-
-Автор: Вера Алентова
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1007056054](https://www.livelib.ru/book/1007056054)
 
 ## Рецензия {#review}
 

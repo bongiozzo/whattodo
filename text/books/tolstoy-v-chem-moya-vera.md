@@ -3,17 +3,11 @@ title: "В чем моя вера?"
 author: Лев Толстой
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: unread
 livelib_book: "https://www.livelib.ru/book/1009161802"
 livelib_review: "https://www.livelib.ru/review/5301010"
 ---
-
-Автор: Лев Толстой
-
-Полка: Недочитанные
-
-Ссылка: [https://www.livelib.ru/book/1009161802](https://www.livelib.ru/book/1009161802)
 
 ## Рецензия {#review}
 

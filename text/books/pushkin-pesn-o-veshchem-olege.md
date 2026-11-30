@@ -3,16 +3,10 @@ title: "Песнь о вещем Олеге"
 author: Александр Пушкин
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 livelib_book: "https://www.livelib.ru/book/1001127607"
 ---
-
-Автор: Александр Пушкин
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1001127607](https://www.livelib.ru/book/1001127607)
 
 ## Цитаты
 

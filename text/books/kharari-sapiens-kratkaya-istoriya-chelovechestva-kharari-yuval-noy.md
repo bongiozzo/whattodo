@@ -3,19 +3,13 @@ title: "Sapiens. Краткая история человечества Хара
 author: Юваль Ной Харари
 tags:
   - book
-my_mark: 4
+my_mark: 8
 status: unread
 important: true
 weight: 60
 livelib_book: "https://www.livelib.ru/book/1015122040"
 livelib_review: "https://www.livelib.ru/review/6391126"
 ---
-
-Автор: Юваль Ной Харари
-
-Полка: Недочитанные
-
-Ссылка: [https://www.livelib.ru/book/1015122040](https://www.livelib.ru/book/1015122040)
 
 ## Ликбез по антропологии {#review}
 

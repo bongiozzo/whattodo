@@ -3,17 +3,11 @@ title: "Лев Толстой: Бегство из рая"
 author: Павел Басинский
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 livelib_book: "https://www.livelib.ru/book/1007290363"
 livelib_review: "https://www.livelib.ru/review/5304772"
 ---
-
-Автор: Павел Басинский
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1007290363](https://www.livelib.ru/book/1007290363)
 
 ## Рецензия {#review}
 

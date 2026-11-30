@@ -3,13 +3,7 @@ title: "Империя должна умереть. История русски�
 author: Михаил Зыгарь
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 livelib_book: "https://www.livelib.ru/book/1002733407"
 ---
-
-Автор: Михаил Зыгарь
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1002733407](https://www.livelib.ru/book/1002733407)

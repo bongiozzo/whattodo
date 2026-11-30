@@ -3,19 +3,13 @@ title: "От нуля к единице. Как создать стартап, �
 author: Питер Тиль, Блейк Мастерс
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 important: true
 weight: 280
 livelib_book: "https://www.livelib.ru/book/1001008859"
 livelib_review: "https://www.livelib.ru/review/4639619"
 ---
-
-Автор: Питер Тиль, Блейк Мастерс
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1001008859](https://www.livelib.ru/book/1001008859)
 
 ## Практическая инструкция к изменению мира {#review}
 

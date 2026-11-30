@@ -3,19 +3,13 @@ title: "Итальянские маршруты Андрея Тарковско�
 author: Лев Наумов
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 important: true
 weight: 220
 livelib_book: "https://www.livelib.ru/book/1007442097"
 livelib_review: "https://www.livelib.ru/review/5073775"
 ---
-
-Автор: Лев Наумов
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1007442097](https://www.livelib.ru/book/1007442097)
 
 ## Про поиск Веры {#review}
 

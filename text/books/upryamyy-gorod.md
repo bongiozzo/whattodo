@@ -2,15 +2,11 @@
 title: "Упрямый город. Блокада 1941–1944"
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 livelib_book: "https://www.livelib.ru/book/1003022554"
 livelib_review: "https://www.livelib.ru/review/3021487"
 ---
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1003022554](https://www.livelib.ru/book/1003022554)
 
 ## Рецензия {#review}
 

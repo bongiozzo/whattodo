@@ -7,12 +7,6 @@ status: unread
 livelib_book: "https://www.livelib.ru/book/1000410280"
 ---
 
-Автор: Джон Голсуорси
-
-Полка: Недочитанные
-
-Ссылка: [https://www.livelib.ru/book/1000410280](https://www.livelib.ru/book/1000410280)
-
 ## Цитаты
 
 ### 1 ^quote_1

@@ -3,19 +3,13 @@ title: "Воспоминания о войне"
 author: Николай Никулин
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 livelib_book: "https://www.livelib.ru/book/1002095486"
 livelib_editions:
   - "https://www.livelib.ru/book/1001564201"
 livelib_review: "https://www.livelib.ru/review/2998678"
 ---
-
-Автор: Николай Никулин
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1002095486](https://www.livelib.ru/book/1002095486)
 
 ## Рецензия {#review}
 

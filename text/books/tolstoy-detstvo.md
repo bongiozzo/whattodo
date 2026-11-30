@@ -9,12 +9,6 @@ livelib_editions:
   - "https://www.livelib.ru/book/1010788457"
 ---
 
-Автор: Лев Толстой
-
-Полка: Недочитанные
-
-Ссылка: [https://www.livelib.ru/book/1000965163](https://www.livelib.ru/book/1000965163)
-
 ## Цитаты
 
 ### 1 ^quote_1

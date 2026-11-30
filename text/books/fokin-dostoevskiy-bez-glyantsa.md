@@ -9,12 +9,6 @@ livelib_editions:
   - "https://www.livelib.ru/book/1000284779"
 ---
 
-Автор: Павел Фокин
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1012618807](https://www.livelib.ru/book/1012618807)
-
 ## Цитаты
 
 ### 1 ^quote_1

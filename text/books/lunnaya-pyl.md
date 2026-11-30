@@ -2,7 +2,7 @@
 title: "Лунная пыль. Я, робот. Стальные пещеры"
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 important: true
 weight: 320
@@ -11,10 +11,6 @@ livelib_editions:
   - "https://www.livelib.ru/book/1002178900"
 livelib_review: "https://www.livelib.ru/review/5189677"
 ---
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1000507758](https://www.livelib.ru/book/1000507758)
 
 ## Формирование образа будущего с Роботами {#review}
 

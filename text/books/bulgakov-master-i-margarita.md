@@ -3,7 +3,7 @@ title: "Мастер и Маргарита"
 author: Михаил Булгаков
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 important: true
 weight: 110
@@ -17,12 +17,6 @@ livelib_editions:
   - "https://www.livelib.ru/book/1000750969"
 livelib_review: "https://www.livelib.ru/review/4002646"
 ---
-
-Автор: Михаил Булгаков
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1000736563](https://www.livelib.ru/book/1000736563)
 
 ## Книга, запустившая размышления о Боге {#review}
 

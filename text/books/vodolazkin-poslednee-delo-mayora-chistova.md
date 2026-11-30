@@ -3,17 +3,11 @@ title: "Последнее дело майора Чистова"
 author: Евгений Водолазкин
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 livelib_book: "https://www.livelib.ru/book/1016985223"
 livelib_review: "https://www.livelib.ru/review/6462145"
 ---
-
-Автор: Евгений Водолазкин
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1016985223](https://www.livelib.ru/book/1016985223)
 
 ## Мысли об ИванИваныче в унисон с Душой {#review}
 

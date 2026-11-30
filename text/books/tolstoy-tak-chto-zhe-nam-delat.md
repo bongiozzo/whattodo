@@ -3,17 +3,11 @@ title: "Так что же нам делать?"
 author: Лев Толстой
 tags:
   - book
-my_mark: 3
+my_mark: 6
 status: unread
 livelib_book: "https://www.livelib.ru/book/1010848910"
 livelib_review: "https://www.livelib.ru/review/5240326"
 ---
-
-Автор: Лев Толстой
-
-Полка: Недочитанные
-
-Ссылка: [https://www.livelib.ru/book/1010848910](https://www.livelib.ru/book/1010848910)
 
 ## Рецензия {#review}
 

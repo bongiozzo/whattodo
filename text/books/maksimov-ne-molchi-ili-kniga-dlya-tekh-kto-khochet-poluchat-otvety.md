@@ -3,17 +3,11 @@ title: "Не молчи, или Книга для тех, кто хочет по
 author: Максимов А.
 tags:
   - book
-my_mark: 5
+my_mark: 10
 status: read
 livelib_book: "https://www.livelib.ru/book/1000323269"
 livelib_review: "https://www.livelib.ru/review/2964769"
 ---
-
-Автор: Максимов А.
-
-Полка: Прочтённые
-
-Ссылка: [https://www.livelib.ru/book/1000323269](https://www.livelib.ru/book/1000323269)
 
 ## Неожиданно понравилось очень {#review}
 
