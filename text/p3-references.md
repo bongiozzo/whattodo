@@ -51,10 +51,10 @@ hindsight:
 - Про экономику всего, но что дальше?: [Экономика всего. Институты и общество: жизнь по правилам и без](books/auzan-ekonomika-vsego-instituty-i-obshchestvo-zhizn-po-pravilam-i-bez.md)
 
 /// details | Читаю (1)
-- [Наринэ Абгарян — Люди, которые всегда со мной](books/abgaryan-lyudi-kotorye-vsegda-so-mnoy.md)
+- [Владимир Плунгян — Почему языки такие разные](books/plungyan-pochemu-yazyki-takie-raznye.md)
 ///
 
-/// details | Хочу прочитать (44)
+/// details | Хочу прочитать (42)
 - [Наринэ Абгарян — Симон](books/abgaryan-simon.md)
 - [Алесь Адамович, Даниил Гранин — Блокадная книга](books/adamovich-blokadnaya-kniga.md)
 - [Василий Аксёнов — Московская сага. В 3 книгах. Книга 1. Поколение зимы](books/aksenov-moskovskaya-saga.md)
@@ -70,7 +70,6 @@ hindsight:
 - [Мирча Элиаде — История веры и религиозных идей: от каменного века до элевсинских мистерий](books/eliade-istoriya-very-i-religioznykh-idey.md)
 - [Мирча Элиаде — Священное и мирское](books/eliade-svyashchennoe-i-mirskoe.md)
 - [Герман Гессе — Игра в бисер](books/gesse-igra-v-biser.md)
-- [Анатолий Иванов — Вечный зов](books/ivanov-vechnyy-zov.md)
 - [Даниэль Канеман — Думай медленно... Решай быстро](books/kaneman-dumay-medlenno.md)
 - [Валерий Керов — Се человек и дело его...](books/kerov-se-chelovek-i-delo-ego.md)
 - [Михаил Хазин, Сергей Щеглов — Лестница в небо. Диалоги о власти, карьере и мировой элите](books/khazin-lestnitsa-v-nebo.md)
@@ -87,7 +86,6 @@ hindsight:
 - [Виктор Пелевин — Затворник и Шестипалый](books/pelevin-zatvornik-i-shestipalyy.md)
 - [Валентин Пикуль — Мальчики с бантиками](books/pikul-malchiki-s-bantikami.md)
 - [Дэниел Пинк — Драйв. Что на самом деле нас мотивирует](books/pink-drayv-chto-na-samom-dele-nas-motiviruet.md)
-- [Владимир Плунгян — Почему языки такие разные](books/plungyan-pochemu-yazyki-takie-raznye.md)
 - [Алексей Поляринов — Ночная смена](books/polyarinov-nochnaya-smena.md)
 - [Грегори Дэвид Робертс — Шантарам](books/roberts-shantaram.md)
 - [Анатолий Рыбаков — Тяжелый песок](books/rybakov-tyazhelyy-pesok.md)
@@ -101,8 +99,9 @@ hindsight:
 - [Евгений Александрович Жуков — Бросающий камушки](books/zhukov-brosayushchiy-kamushki.md)
 ///
 
-/// details | Прочтённые (301)
+/// details | Прочтённые (302)
 - [Кобо Абэ — Четвертый ледниковый период](books/abe-chetvertyy-lednikovyy-period.md)
+- [Наринэ Абгарян — Люди, которые всегда со мной](books/abgaryan-lyudi-kotorye-vsegda-so-mnoy.md)
 - [Наринэ Абгарян — Манюня пишет фантастичЫскЫй роман](books/abgaryan-manyunya-pishet-fantastichyskyy-roman.md)
 - [Фрэнк Уильям Абигнейл, Стэн Реддинг — Поймай меня, если сможешь. Реальная история самого неуловимого мошенника за всю историю преступлений](books/abigneyl-poymay-menya-esli-smozhesh.md)
 - [Борис Акунин — Алмазная колесница](books/akunin-almaznaya-kolesnitsa.md)
@@ -289,7 +288,7 @@ hindsight:
 - [Эдгар Аллан По — Убийство на улице Морг (сборник)](books/po-ubiystvo-na-ulitse-morg.md)
 - [Антоний Погорельский — Чёрная курица](books/pogorelskiy-chernaya-kuritsa.md)
 - [Алексей Поляринов — Почти два килограмма слов](books/polyarinov-pochti-dva-kilogramma-slov.md)
-- [Алексей Поляринов — Риф](books/polyarinov-rif.md)
+- [Алексей Поляринов, Лена Бонд — Риф](books/polyarinov-rif.md)
 - [Алексей Поляринов — Центр тяжести](books/polyarinov-tsentr-tyazhesti.md)
 - [Захар Прилепин — Некоторые не попадут в ад](books/prilepin-nekotorye-ne-popadut-v-ad.md)
 - [Захар Прилепин — Обитель](books/prilepin-obitel.md)
@@ -405,7 +404,7 @@ hindsight:
 - [Михаил Зыгарь — Вся кремлевская рать. Краткая история современной России](books/zygar-vsya-kremlevskaya-rat.md)
 ///
 
-/// details | Недочитанные (71)
+/// details | Недочитанные (72)
 - [Александр Аузан — Экономика всего. Как институты определяют нашу жизнь](books/auzan-ekonomika-vsego-kak-instituty-opredelyayut-nashu-zhizn.md)
 - [Уолтер Айзексон — Стив Джобс](books/ayzekson-stiv-dzhobs.md)
 - [Павел Басинский — Горький: страсти по Максиму](books/basinskiy-gorkiy-strasti-po-maksimu.md)
@@ -431,6 +430,7 @@ hindsight:
 - [Иван Гончаров — Обломов](books/goncharov-oblomov.md)
 - [И. А. Гончаров — Обрыв](books/goncharov-obryv.md)
 - [Максим Горький — Самара во всех отношениях](books/gorkiy-samara-vo-vsekh-otnosheniyakh.md)
+- [Анатолий Иванов — Вечный зов](books/ivanov-vechnyy-zov.md)
 - [Иммануил Кант — Критика практического разума](books/kant-kritika-prakticheskogo-razuma.md)
 - [Сёрен Кьеркегор — Афоризмы эстетика](books/kerkegor-aforizmy-estetika.md)
 - [Сёрен Кьеркегор — Или-или](books/kerkegor-iliili.md)
