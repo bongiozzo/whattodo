@@ -13,11 +13,6 @@ TEXT_FORGE_DIR ?= ../text-forge
 SHARED_GOALS_SKILL_DIR ?= ../shared-goals-skill
 COMPASS_SCRIPTS ?= $(SHARED_GOALS_SKILL_DIR)/shared-goals/scripts
 SHARED_GOALS_ENV_FILE ?= $(CURDIR)/.env
-COMPASS_BUILD_DIR ?= build
-COMPASS_LOGOS_REMOTE ?=
-COMPASS_LOGOS_CONTEXT_REL ?= .hermes/skills/shared-goals/shared-goals/state/daily-compass-context.json
-COMPASS_LOGOS_REMOTE_PATH ?= $(COMPASS_LOGOS_CONTEXT_REL)
-COMPASS_LOGOS_CONTEXT_PATH ?= $(HOME)/$(COMPASS_LOGOS_CONTEXT_REL)
 HINDSIGHT_WRAPPER ?= $(TEXT_FORGE_DIR)/scripts/hindsight-wtd-ingest-wrapper.py
 MENTAL_MODELS_SCRIPT ?= $(TEXT_FORGE_DIR)/scripts/hindsight-mental-models.py
 MENTAL_MODELS_FILE ?= $(CURDIR)/MentalModels.yaml
@@ -313,7 +308,7 @@ mental-models: ## MentalModels.yaml -> Hindsight mental models | vars: APPLY=yes
 		--api-url $(HINDSIGHT_API_URL) --bank $(HINDSIGHT_BANK) \
 		--models "$(MENTAL_MODELS_FILE)" $$ARGS
 
-compass-update: ## Compass.md -> Shared Goals status/update | uses .env: SHARED_GOALS_API_BASE_URL, SHARED_GOALS_AGENT_KEY_ID, OBSIDIAN_VAULT_PATH, COMPASS_LOGOS_REMOTE, COMPASS_LOGOS_REMOTE_PATH
+compass-update: ## Compass.md -> Shared Goals status/update | uses .env: SHARED_GOALS_API_BASE_URL, SHARED_GOALS_AGENT_KEY_ID, OBSIDIAN_VAULT_PATH
 	@if [ ! -f "$(COMPASS_SCRIPTS)/compass-update.py" ]; then \
 		echo "Error: Shared Goals skill script not found: $(COMPASS_SCRIPTS)/compass-update.py"; \
 		echo "Run: make install"; \
@@ -321,23 +316,11 @@ compass-update: ## Compass.md -> Shared Goals status/update | uses .env: SHARED_
 	fi
 	@set -e; \
 	$(ensure_shared_goals_env) \
-	mkdir -p "$(COMPASS_BUILD_DIR)"; \
 	COMPASS_MD="$${OBSIDIAN_VAULT_PATH:-$(HOME)}/Compass.md"; \
-	LOGOS_REMOTE="$${COMPASS_LOGOS_REMOTE:-$(COMPASS_LOGOS_REMOTE)}"; \
-	LOGOS_REMOTE_PATH="$${COMPASS_LOGOS_REMOTE_PATH:-$(COMPASS_LOGOS_REMOTE_PATH)}"; \
-	LOGOS_ARGS=""; \
-	if [ -n "$$LOGOS_REMOTE" ]; then \
-		if ssh "$$LOGOS_REMOTE" 'test -f "$${HOME}/'"$$LOGOS_REMOTE_PATH"'"'; then \
-			ssh "$$LOGOS_REMOTE" 'cat "$${HOME}/'"$$LOGOS_REMOTE_PATH"'"' > "$(COMPASS_BUILD_DIR)/daily-compass-context.json"; \
-			LOGOS_ARGS="--logos-context $(COMPASS_BUILD_DIR)/daily-compass-context.json"; \
-		fi; \
-	elif [ -f "$(COMPASS_LOGOS_CONTEXT_PATH)" ]; then \
-		LOGOS_ARGS="--logos-context $(COMPASS_LOGOS_CONTEXT_PATH)"; \
-	fi; \
 	if command -v uv >/dev/null 2>&1; then \
-		uv --project "$(SHARED_GOALS_SKILL_DIR)" run python "$(COMPASS_SCRIPTS)/compass-update.py" --compass-path "$$COMPASS_MD" $$LOGOS_ARGS; \
+		uv --project "$(SHARED_GOALS_SKILL_DIR)" run python "$(COMPASS_SCRIPTS)/compass-update.py" --compass-path "$$COMPASS_MD"; \
 	else \
-		python3 "$(COMPASS_SCRIPTS)/compass-update.py" --compass-path "$$COMPASS_MD" $$LOGOS_ARGS; \
+		python3 "$(COMPASS_SCRIPTS)/compass-update.py" --compass-path "$$COMPASS_MD"; \
 	fi
 
 publish: ## Interactive publish: optional commit, tag, push
