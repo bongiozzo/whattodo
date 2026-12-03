@@ -336,7 +336,7 @@ compass-update: ## Compass.md -> Shared Goals status/update | reads .env: API ba
 vault = env_file.load_env_file("$(SHARED_GOALS_ENV_FILE)").get("OBSIDIAN_VAULT_PATH", "") or str(pathlib.Path.home()); \
 print(pathlib.Path(vault).expanduser() / "Compass.md")')"; \
 	echo "==> Compass: $$COMPASS_MD"; \
-	$$SHARED_GOALS_PYTHON "$(COMPASS_SCRIPTS)/compass-update.py" --compass-path "$$COMPASS_MD"
+	$$SHARED_GOALS_PYTHON "$(COMPASS_SCRIPTS)/compass-update.py" --env-file "$(SHARED_GOALS_ENV_FILE)" --compass-path "$$COMPASS_MD"
 
 shared-goals-profile: ## Shared Goals onboarding: asks only the .env values still missing, installs the vault terminal profile
 	@# The profile name is the SHARED_GOALS_PROFILE variable (default "Shared Goals").
