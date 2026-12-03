@@ -4,15 +4,16 @@
 
 ## Shared Goals Repository Map
 
-Read the repositories in this order when you need the whole system context:
-
-1. [shared-goals/prd](https://github.com/shared-goals/prd) — product decisions, acceptance criteria, implementation contract, history, and research.
-2. [shared-goals/instance](https://github.com/shared-goals/instance) — platform API, persistence, authentication, and backend tests.
-3. [shared-goals/skill](https://github.com/shared-goals/skill) — Hermes skill set and local client connector for agents.
-4. [shared-goals/text-forge](https://github.com/shared-goals/text-forge) — Markdown tooling, Obsidian helpers, publishing, inventory, and Hindsight projection.
-5. [bongiozzo/whattodo](https://github.com/bongiozzo/whattodo) — public WTD Markdown text and laptop operator workflow.
-
-This repository owns the public WTD Markdown text and the laptop operator workflow around it. The canonical component map lives in `shared-goals/prd`.
+> [!NOTE]
+> Read the repositories in this order when you need the whole system context:
+>
+> 1. [shared-goals/prd](https://github.com/shared-goals/prd) — product decisions, acceptance criteria, implementation contract, history, and research.
+> 2. [shared-goals/instance](https://github.com/shared-goals/instance) — platform API, persistence, authentication, and backend tests.
+> 3. [shared-goals/skill](https://github.com/shared-goals/skill) — Hermes skill set and local client connector for agents.
+> 4. [shared-goals/text-forge](https://github.com/shared-goals/text-forge) — Markdown tooling, Obsidian helpers, publishing, inventory, and Hindsight projection.
+> 5. [bongiozzo/whattodo](https://github.com/bongiozzo/whattodo) — public WTD Markdown text and laptop operator workflow.
+>
+> This repository owns the public WTD Markdown text and the laptop operator workflow around it. The canonical component map lives in `shared-goals/prd`.
 
 История его появления приведена в [самом начале](https://text.sharedgoals.ru/), а описание формата и процесса, который сложился в результате, в главе [«Жизнь как Текст»](https://text.sharedgoals.ru/p2-200-text#word).
 
@@ -69,6 +70,28 @@ make summary TEXT_FORGE_DIR=/path/to/text-forge
 ```
 
 Тот же паттерн используется для задачи `make ingest` (предпросмотр по умолчанию, `APPLY=yes` — реальная запись в Hindsight).
+
+Область ингеста задаётся переменными одной цели — не отдельными целями на каждый
+случай:
+
+```bash
+make ingest                          # после последнего ингеста (охват по умолчанию)
+make ingest HEADS=3                  # HEAD~3..HEAD
+make ingest AFTER=origin/main        # после указанного ref
+make ingest COMMIT=1a2b3c4         # один коммит (parent..commit)
+make ingest CHAPTER=p2-200-text    # одна глава
+make ingest CHAPTER=p2-200-text SECTION=word  # одна секция главы
+make ingest FULL=yes               # весь корпус (редко)
+make ingest APPLY=yes              # писать вместо предпросмотра
+```
+
+Один вызов — один охват; проверка допустимости комбинаций живёт в скрипте
+`text-forge` и отказ печатает грамматику прямо в терминале. Та же грамматика
+доступна заранее:
+
+```bash
+make ingest-scope
+```
 
 `make install` сам клонирует `text-forge` в `../text-forge` и `shared-goals/skill` в `../shared-goals-skill`, если их там ещё нет, и обновляет (`git pull --ff-only`), если они уже склонированы — так что после обновлений достаточно повторно выполнить `make install`, вручную делать `git pull` в соседних репозиториях не требуется.
 
@@ -249,6 +272,8 @@ SHARED_GOALS_AGENT_KEY_ID=example-agent-key
 OBSIDIAN_VAULT_PATH="/Users/example/Library/Mobile Documents/iCloud~md~obsidian/Documents/Internal"
 ```
 
+Ничего не обязательно редактировать руками: `make install` спросит недостающие значения интерактивно и сохранит их в `.env` (см. «Публичная и приватная части»).
+
 После этого можно обновить приватный `Compass.md` из платформы:
 
 ```bash
@@ -260,6 +285,45 @@ make compass-update
 Отмеченные `[x]` пункты коннектор предложит записать как коммиты (интерактивно, с подтверждением). Новая строка, вставленная вручную под целью в `## Shared Goals` — с чекбоксом или без, — будет предложена к добавлению в next steps цели (planning-коммит: `kind=planning`, пустой `done`, минута по умолчанию); при отказе строка переезжает в `## Quick Tasks` и не теряется.
 
 На этом всё!
+
+## Публичная и приватная части
+
+!!! rule "Что принадлежит чему"
+
+    Этот репозиторий — Текст и make-обвязка вокруг него. Логика проверки
+    грамматики, ингеста в память и онбординга интеграции живёт не здесь: в
+    `text-forge` (сборка, грамматика, ингест) и в скилле `shared-goals`
+    (коннектор платформы). Цели Makefile — тонкие вызовы к этим репозиториям,
+    поэтому обновление логики приходит вместе с `make install` (он делает
+    `git pull --ff-only` в обоих соседних каталогах) и не требует правок здесь.
+    Правило: разбор make-аргументов и политика рабочего места (какой раннер,
+    какой банк, писать или показать preview) остаются здесь; проверка допустимости
+    комбинаций — там, где живут флаги. Поэтому `make ingest` передаёт охват
+    флагами, а отказ «два охвата разом» печатает wrapper, и та же грамматика
+    доступна по `make ingest-scope`. Исключение — различение аргумента
+    `make grammar <arg>` (путь или ref): его делает Makefile, потому что только
+    он знает, какие файлы существуют в рабочем каталоге.
+
+Система состоит из двух частей, и обе живут в Obsidian:
+
+- **Публичная часть** — клон этого репозитория: ваш Текст, Makefile и CI/CD. Это рабочий каталог: Obsidian с терминальным расширением + git. Содержимое публикуется и видно всем.
+- **Приватная часть** — отдельный Obsidian vault с личными заметками и задачами, включая `Compass.md`. Он не публикуется никогда.
+
+`make install` связывает части — интерактивно и только по явному согласию. Если в `.env` ещё не настроена интеграция с платформой Shared Goals, установка спросит:
+
+```
+Настроить интеграцию с платформой Shared Goals? [y/N]
+```
+
+При согласии спросит три обязательных значения — URL платформы, agent key id и путь к приватному vault — и сохранит их в `.env`. Отказ — честный skip: репозиторий полноценно живёт и без интеграции. Повторный `make install` на настроенной машине вопросов не задаёт.
+
+При настроенной интеграции `make install` также ставит (или обновляет) профиль терминала **«Shared Goals»** в конфиг Terminal-плагина приватного vault — для этого нужен публичный плагин [Terminal](https://github.com/polyipseity/obsidian-terminal) из community plugins. Профиль пишется в `<vault>/.obsidian/plugins/terminal/data.json`; чужие профили и остальные настройки плагина не трогаются, первая установка оставляет рядом резервную копию `data.json.bak`. Профиль можно переустановить отдельно:
+
+```bash
+make shared-goals-profile
+```
+
+После установки **перезапустите Obsidian** — плагин читает свой конфиг при старте. Запуск: палитра команд → терминал с профилем «Shared Goals»: интерактивный `make compass-update` прямо в окне приватного vault.
 
 [![Built with Material for MkDocs](https://img.shields.io/badge/Material_for_MkDocs-526CFE?style=for-the-badge&logo=MaterialForMkDocs&logoColor=white)](https://squidfunk.github.io/mkdocs-material/)
 

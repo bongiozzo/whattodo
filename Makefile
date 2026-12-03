@@ -1,46 +1,71 @@
-# Makefile для Текста
+# Makefile for the Text workplace.
 #
-# Этот репозиторий задуман как хранилище Текста + mkdocs.yml.
-# mkdocs.yml описывает структуру Текста, которая определяет сайт и сборку EPUB.
-# Сборочная «машинерия» находится в плагине text-forge.
+# This repository is the Text itself plus mkdocs.yml.
+# mkdocs.yml describes the Text structure that drives the site and the EPUB.
+# All build machinery lives in the text-forge plugin.
 #
 # Running `make` with no target shows this help (see `help` target below).
 
-.PHONY: all epub site serve clean help install publish obsidian ingest mental-models compass-update grammar books
+.PHONY: all epub site serve clean help install publish obsidian ingest ingest-scope mental-models compass-update shared-goals-profile grammar books
 .DEFAULT_GOAL := help
 
-TEXT_FORGE_DIR ?= ../text-forge
+#--- Machinery location -----------------------------------------------------------
+#
+# Sibling repositories are looked up next to this directory: the workplace
+# lives independently of the machinery, and an absolute path here would mean
+# the Makefile knows someone else's directory layout.
+#
+#   make -e TEXT_FORGE_DIR=/path/to/text-forge ...   — override from the shell
+#   make install                                      — verify everything is in place
+#
+# Target logic lives elsewhere: job assembly, ref resolution, and combination
+# validation belong to the text-forge and shared-goals skill scripts. What
+# stays here is make-argument parsing and workplace policy only.
+TEXT_FORGE_DIR           ?= ../text-forge
 SHARED_GOALS_SKILL_DIR ?= ../shared-goals-skill
-COMPASS_SCRIPTS ?= $(SHARED_GOALS_SKILL_DIR)/shared-goals/scripts
-SHARED_GOALS_ENV_FILE ?= $(CURDIR)/.env
-HINDSIGHT_WRAPPER ?= $(TEXT_FORGE_DIR)/scripts/hindsight-wtd-ingest-wrapper.py
-MENTAL_MODELS_SCRIPT ?= $(TEXT_FORGE_DIR)/scripts/hindsight-mental-models.py
-MENTAL_MODELS_FILE ?= $(CURDIR)/MentalModels.yaml
-HINDSIGHT_API_URL ?= http://localhost:8889
-HINDSIGHT_BANK ?= hermes
-HINDSIGHT_STRATEGY ?= wtd-primary
-HINDSIGHT_BATCH_SIZE ?= 25
-APPLY ?= no
-CHAPTER ?=
-SECTION ?=
-COMMIT ?=
-SINCE ?=
-AFTER ?=
-LIMIT ?=
-FULL ?= no
-INGEST_EXTRA_ARGS ?=
+COMPASS_SCRIPTS        ?= $(SHARED_GOALS_SKILL_DIR)/shared-goals/scripts
+SETUP_SCRIPT           ?= $(COMPASS_SCRIPTS)/setup_shared_goals.py
 
-# Prompt jobs (grammar) run through pi — the harness used everywhere.
-# Each target takes <TARGET>_RUNNER=pi|stub; `stub` builds the job file without
-# calling a model, so the recipe itself stays testable.
-GRAMMAR_DIFF_SCRIPT ?= $(TEXT_FORGE_DIR)/scripts/grammar-diff.py
-REPORT_CHECK_SCRIPT ?= $(TEXT_FORGE_DIR)/scripts/check-report-addresses.py
-JOB_SCRIPT ?= $(TEXT_FORGE_DIR)/scripts/job.py
-PI_RUN_SCRIPT ?= $(TEXT_FORGE_DIR)/scripts/pi-run.py
+HINDSIGHT_WRAPPER     ?= $(TEXT_FORGE_DIR)/scripts/hindsight-wtd-ingest-wrapper.py
+MENTAL_MODELS_SCRIPT  ?= $(TEXT_FORGE_DIR)/scripts/hindsight-mental-models.py
+GRAMMAR_RUN_SCRIPT    ?= $(TEXT_FORGE_DIR)/scripts/grammar-run.py
+MENTAL_MODELS_FILE    ?= $(CURDIR)/MentalModels.yaml
+SHARED_GOALS_ENV_FILE ?= $(CURDIR)/.env
+
+#--- Workplace policy (what only the owner may choose) ---------------------------
+# Writes to the platform/bank are off by default: preview first, APPLY=yes writes.
+APPLY                ?= no
+HINDSIGHT_API_URL    ?= http://localhost:8889
+HINDSIGHT_BANK       ?= hermes
+HINDSIGHT_STRATEGY   ?= wtd-primary
+HINDSIGHT_BATCH_SIZE ?= 25
+
+# Prompt-job runner: `stub` builds the job file without calling a model, so the
+# recipe stays testable. Choosing the runner is workplace policy; assembling the
+# job and checking the report are text-forge mechanics. Diff scope: wtd | all.
+GRAMMAR_RUNNER        ?= pi
+GRAMMAR_SCOPE         ?= wtd
+
+# Profile name in the private vault's Terminal plugin: kept as a variable named
+# after the target so `make help` does not repeat what the target already reads.
+SHARED_GOALS_PROFILE ?= Shared Goals
+
+# Ingest scope — the variables of one target (see `make ingest`); flag
+# compatibility is validated by the wrapper, which also prints it on `make ingest-scope`.
+CHAPTER ?=
+SECTION   ?=
+COMMIT    ?=
+SINCE     ?=
+AFTER     ?=
+LIMIT     ?=
+# Default depth: with no scope variables the range is after the last ingest;
+# HEADS=<n> selects HEAD~N..HEAD.
+HEADS     ?= 1
+FULL      ?= no
+
+# Variables filled by parsing the `make grammar <arg>` argument.
+GRAMMAR_FILE  ?=
 GRAMMAR_SINCE ?=
-GRAMMAR_FILE ?=
-GRAMMAR_SCOPE ?= wtd
-GRAMMAR_RUNNER ?= pi
 
 # `make grammar <arg>`: an existing path is a file, anything else is a ref.
 # An explicit VAR=value on the command line still takes precedence.
@@ -49,37 +74,22 @@ ifeq (grammar,$(firstword $(MAKECMDGOALS)))
   ifneq ($(GRAMMAR_ARG),)
     $(eval $(GRAMMAR_ARG):;@:)
     $(eval .PHONY: $(GRAMMAR_ARG))
+    # The argument is a path or a ref: an existing path goes as --only (the whole
+    # file), anything else as --since (a range from a commit). Telling them apart
+    # is the only logic left here: the git ref check belongs to the runner, and
+    # so does the message about a ref that does not resolve.
     ifeq ($(wildcard $(GRAMMAR_ARG)),)
+      GRAMMAR_MODE := ref
       GRAMMAR_SINCE := $(GRAMMAR_ARG)
     else
+      GRAMMAR_MODE := file
       GRAMMAR_FILE := $(GRAMMAR_ARG)
     endif
+  else
+    GRAMMAR_MODE := working
   endif
 endif
 
-
-# Run a prepared job file (prompt + input) through the configured runner.
-# Choosing the runner is harness policy, so it stays here; building the job file
-# is generic mechanics and lives in text-forge's scripts/job.py.
-define run_job
-case "$(1)" in \
-  stub) echo "stub: model not called (job $(2))";; \
-  pi) env -u VIRTUAL_ENV uv run --project "$(TEXT_FORGE_DIR)" python "$(PI_RUN_SCRIPT)" "$(2)";; \
-  *) echo "Error: unknown runner '$(1)' (expected: pi|stub)"; exit 1;; \
-esac
-endef
-
-define ensure_shared_goals_env
-set -a; \
-if [ -f "$(SHARED_GOALS_ENV_FILE)" ]; then \
-	. "$(SHARED_GOALS_ENV_FILE)"; \
-fi; \
-set +a; \
-if [ -z "$${SHARED_GOALS_API_BASE_URL:-}" ] || [ -z "$${SHARED_GOALS_AGENT_KEY_ID:-}" ]; then \
-	echo "Set SHARED_GOALS_API_BASE_URL and SHARED_GOALS_AGENT_KEY_ID in $(SHARED_GOALS_ENV_FILE) or export them in shell."; \
-	exit 1; \
-fi;
-endef
 
 help: ## Show available make targets
 	@awk 'BEGIN {FS = ":.*?## "}; \
@@ -137,10 +147,14 @@ install: ## Bootstrap: uv, pandoc, text-forge + shared-goals/skill, uv sync
 		echo "  warn  $(SHARED_GOALS_SKILL_DIR) exists but is not a git repo; skipping update"; \
 	else \
 		echo "==> Cloning shared-goals/skill into $(SHARED_GOALS_SKILL_DIR)..."; \
-		git clone https://github.com/shared-goals/skill.git "$(SHARED_GOALS_SKILL_DIR)"; \
+		if git clone https://github.com/shared-goals/skill.git "$(SHARED_GOALS_SKILL_DIR)" 2>/dev/null; then :; \
+		else echo "  warn  cannot clone into $(SHARED_GOALS_SKILL_DIR) — point SHARED_GOALS_SKILL_DIR"; \
+		     echo "        at an existing skill checkout, or run where the path is writable"; fi; \
 	fi
 	@# --- Python deps ---
 	uv sync --upgrade
+	@# --- Shared Goals integration (asks only when .env is incomplete) ---
+	@$(MAKE) --no-print-directory shared-goals-profile
 
 obsidian: install ## Set up Obsidian: Templater plugin, scripts, hotkeys
 	@mkdir -p .obsidian/plugins/templater-obsidian
@@ -215,83 +229,70 @@ summary: ## Prepare summary source (then run summarize prompt)
 		--index-output build/heading_index.json \
 		> build/summary_source.md
 	@echo "✓ Source prepared: build/summary_source.md + build/heading_index.json"
-	@echo "→ Run: env -u VIRTUAL_ENV uv run --project $(TEXT_FORGE_DIR) python $(JOB_SCRIPT) --prompt summarize --input build/summary_source.md --out build/summary-job.md"
+	@echo "→ Then: env -u VIRTUAL_ENV uv run --project $(TEXT_FORGE_DIR) python $(TEXT_FORGE_DIR)/scripts/job.py --prompt summarize --input build/summary_source.md --out build/summary-job.md"
 
-grammar: ## Grammar check: no argument — working tree, <sha> — since that commit, <file.md> — whole file | vars: GRAMMAR_RUNNER=pi|stub
-	@mkdir -p build
-	@if [ ! -f "$(GRAMMAR_DIFF_SCRIPT)" ]; then \
-		echo "Error: grammar-diff script not found: $(GRAMMAR_DIFF_SCRIPT)"; \
+grammar: ## Grammar check: <file.md> — that file whole, <sha> — since that commit inclusive, no argument — working tree | vars: GRAMMAR_SCOPE=wtd|all, GRAMMAR_RUNNER=pi|stub
+	@# Three scopes through one target: working tree, ref, file. Parsing `<arg>`
+	@# is the only logic that stays here: only the side standing in the working
+	@# directory can tell an existing path from a ref name.
+	@# Values are passed unquoted: the shell strips one level of quoting, so a
+	@# quote inside the string would reach git as part of the value ("not a ref
+	@# or commit: 'HEAD~3'"). Chapter slugs and ref names contain no spaces;
+	@# the file path is made absolute by make (abspath), not by the shell.
+	@if [ ! -f "$(GRAMMAR_RUN_SCRIPT)" ]; then \
+		echo "Error: grammar runner not found: $(GRAMMAR_RUN_SCRIPT)"; \
 		echo "Run: make install"; \
 		exit 1; \
-	fi; \
-	DIFF_ARGS=""; \
-	if [ -n "$(GRAMMAR_FILE)" ]; then \
-		echo "==> grammar: whole file $(GRAMMAR_FILE)"; \
-		DIFF_ARGS="--only $(GRAMMAR_FILE)"; \
-	elif [ -n "$(GRAMMAR_SINCE)" ]; then \
-		BASE=$$(git rev-parse --verify --quiet "$(GRAMMAR_SINCE)^{commit}"); \
-		if [ -z "$$BASE" ]; then echo "Error: not a ref or commit: $(GRAMMAR_SINCE)"; exit 1; fi; \
-		if ! git rev-parse --verify --quiet "$$BASE^" >/dev/null; then \
-			echo "Error: $(GRAMMAR_SINCE) has no parent — it is the root commit. Use: make grammar <file.md>."; \
-			exit 1; \
-		fi; \
-		echo "==> grammar: since $(GRAMMAR_SINCE), inclusive"; \
-		DIFF_ARGS="--since $$BASE^"; \
-	else \
-		echo "==> grammar: working tree vs HEAD"; \
-	fi; \
-	set +e; \
-	env -u VIRTUAL_ENV uv run --project "$(TEXT_FORGE_DIR)" python "$(GRAMMAR_DIFF_SCRIPT)" --root "$(CURDIR)" \
-		$$DIFF_ARGS --scope "$(GRAMMAR_SCOPE)" --typo \
-		--md build/grammar-input.md --json build/grammar-input.json; \
-	RC=$$?; set -e; \
-	if [ "$$RC" -eq 2 ]; then exit 0; fi; \
-	if [ "$$RC" -ne 0 ]; then echo "Error: grammar-diff failed (exit $$RC)"; exit 1; fi; \
-	env -u VIRTUAL_ENV uv run --project "$(TEXT_FORGE_DIR)" python "$(JOB_SCRIPT)" --prompt grammar \
-	  --input build/grammar-input.md \
-	  --footer 'Проверь добавленные строки выше и запиши отчёт в build/grammar-report.md (создай каталог, если нужно). Каждая находка — с адресом `файл:строка` из входа. В ответ напиши 3–5 строк свободным текстом без markdown-разметки: что проверено, сколько находок, где отчёт. Терминал не рендерит разметку.' \
-	  --out build/grammar-job.md; \
-	$(call run_job,$(GRAMMAR_RUNNER),build/grammar-job.md); \
-	if [ "$(GRAMMAR_RUNNER)" = "pi" ] && [ -f build/grammar-report.md ]; then \
-		echo "report: build/grammar-report.md (written by this run)"; \
-		env -u VIRTUAL_ENV uv run --project "$(TEXT_FORGE_DIR)" python "$(REPORT_CHECK_SCRIPT)" \
-		  build/grammar-report.md "$(CURDIR)" || { \
-			echo "Error: report addresses do not resolve — fix the report (or the text) and rerun"; \
-			exit 1; \
-		}; \
 	fi
+	@ARGS=""; \
+	if [ -n "$(GRAMMAR_FILE)" ];  then ARGS="$$ARGS --only $(abspath $(GRAMMAR_FILE))"; fi; \
+	if [ -n "$(GRAMMAR_SINCE)" ]; then ARGS="$$ARGS --since $(GRAMMAR_SINCE)"; fi; \
+	env -u VIRTUAL_ENV uv run --project "$(TEXT_FORGE_DIR)" python "$(GRAMMAR_RUN_SCRIPT)" \
+		--root $(CURDIR) --scope $(GRAMMAR_SCOPE) $$ARGS \
+		--runner $(GRAMMAR_RUNNER)
+	@# A file outside the working directory: the wtd scope does not find it, and
+	@# the runner says so in its own words — not paraphrased here.
 
 ##@ Publishing
 
-# Wipe ingested data (dry-run without --yes):
-#   uv run python $(TEXT_FORGE_DIR)/scripts/hindsight-wipe-documents-by-tag.py \
-#     --api-url $(HINDSIGHT_API_URL) --bank $(HINDSIGHT_BANK) --tag wtd --tag current [--tag chapter:<slug>] [--yes]
-ingest: ## WTD -> Hindsight: delta after last ingest | vars: AFTER=<ref> / SINCE=<ref> / COMMIT=<ref> | vars: CHAPTER=<slug> [SECTION=<anchor>] or FULL=yes | vars: APPLY=yes to write (default: preview)
+# Manual bank wipe (also via a text-forge script, preview without --yes):
+#   env -u VIRTUAL_ENV uv run --project $(TEXT_FORGE_DIR) python \
+#     $(TEXT_FORGE_DIR)/scripts/hindsight-wipe-documents-by-tag.py \
+#     --api-url $(HINDSIGHT_API_URL) --bank $(HINDSIGHT_BANK) --tag wtd --tag current \
+#     [--tag chapter:<slug>] [--yes]
+ingest: ## Hindsight: scope — after the last ingest by default | vars: AFTER=ref, HEADS=n, COMMIT=ref, CHAPTER=slug SECTION=anchor, FULL=yes, APPLY=yes | flag compatibility: make ingest-scope
 	@if [ ! -f "$(HINDSIGHT_WRAPPER)" ]; then \
-		echo "Error: canonical wrapper not found: $(HINDSIGHT_WRAPPER)"; \
+		echo "Error: Hindsight wrapper not found: $(HINDSIGHT_WRAPPER)"; \
+		echo "Run: make install"; \
 		exit 1; \
 	fi
 	@ARGS="--root $(CURDIR) --api-url $(HINDSIGHT_API_URL) --bank $(HINDSIGHT_BANK) --strategy $(HINDSIGHT_STRATEGY) --batch-size $(HINDSIGHT_BATCH_SIZE)"; \
-	if [ "$(APPLY)" = "yes" ]; then ARGS="$$ARGS --yes"; MODE="live ingest"; else MODE="preview"; fi; \
-	if [ -n "$(COMMIT)" ]; then ARGS="$$ARGS --commit $(COMMIT)"; fi; \
-	if [ -n "$(SINCE)" ]; then ARGS="$$ARGS --since $(SINCE)"; fi; \
-	if [ -n "$(AFTER)" ]; then ARGS="$$ARGS --after $(AFTER)"; fi; \
-	if [ -n "$(CHAPTER)" ]; then ARGS="$$ARGS --chapter $(CHAPTER)"; fi; \
-	if [ -n "$(SECTION)" ]; then ARGS="$$ARGS --section $(SECTION)"; fi; \
-	if [ "$(FULL)" = "yes" ]; then \
-		if [ -n "$(COMMIT)$(SINCE)$(AFTER)$(CHAPTER)$(SECTION)" ]; then \
-			echo "Error: FULL=yes cannot be combined with COMMIT/SINCE/AFTER/CHAPTER/SECTION"; \
-			exit 1; \
-		fi; \
-		ARGS="$$ARGS --all"; \
+	if [ "$(FULL)" = "yes" ];    then ARGS="$$ARGS --all"; fi; \
+	if [ -n "$(CHAPTER)" ];      then ARGS="$$ARGS --chapter $(CHAPTER)"; fi; \
+	if [ -n "$(SECTION)" ];      then ARGS="$$ARGS --section $(SECTION)"; fi; \
+	if [ -n "$(COMMIT)" ];       then ARGS="$$ARGS --commit $(COMMIT)"; fi; \
+	if [ -n "$(SINCE)" ];        then ARGS="$$ARGS --since $(SINCE)"; fi; \
+	if [ -n "$(AFTER)" ];        then ARGS="$$ARGS --after $(AFTER)"; fi; \
+	if [ -z "$(AFTER)$(SINCE)$(COMMIT)$(CHAPTER)" ] && [ "$(FULL)" != "yes" ]; then \
+	  ARGS="$$ARGS --after HEAD~$(HEADS)"; \
 	fi; \
-	if [ -n "$(COMMIT)$(SINCE)$(AFTER)" ] && [ -n "$(CHAPTER)$(SECTION)" ]; then \
-		echo "Error: do not combine commit scope with CHAPTER/SECTION filters"; \
+	if [ -n "$(LIMIT)" ];        then ARGS="$$ARGS --limit $(LIMIT)"; fi; \
+	if [ "$(APPLY)" = "yes" ];   then ARGS="$$ARGS --yes"; fi; \
+	echo "==> Hindsight"; \
+	env -u VIRTUAL_ENV uv run --project "$(TEXT_FORGE_DIR)" python "$(HINDSIGHT_WRAPPER)" $$ARGS
+	@echo "   (flag compatibility: make ingest-scope)"
+
+ingest-scope: ## Print the Hindsight scope grammar (which flags combine)
+	@if [ ! -f "$(HINDSIGHT_WRAPPER)" ]; then \
+		echo "Error: Hindsight wrapper not found: $(HINDSIGHT_WRAPPER)"; \
+		echo "Run: make install"; \
 		exit 1; \
-	fi; \
-	if [ -n "$(LIMIT)" ]; then ARGS="$$ARGS --limit $(LIMIT)"; fi; \
-	echo "==> Hindsight $$MODE"; \
-	env -u VIRTUAL_ENV uv run python "$(HINDSIGHT_WRAPPER)" $$ARGS $(INGEST_EXTRA_ARGS)
+	fi
+	@env -u VIRTUAL_ENV uv run --project "$(TEXT_FORGE_DIR)" python "$(HINDSIGHT_WRAPPER)" \
+		--root "$(CURDIR)" --scope
+	@# The grammar lives in the wrapper — the source of truth about scopes; the
+	@# target only relays it to the terminal instead of restating someone else's
+	@# rules here.
 
 mental-models: ## MentalModels.yaml -> Hindsight mental models | vars: APPLY=yes to write (default: preview)
 	@if [ ! -f "$(MENTAL_MODELS_SCRIPT)" ]; then \
@@ -308,20 +309,43 @@ mental-models: ## MentalModels.yaml -> Hindsight mental models | vars: APPLY=yes
 		--api-url $(HINDSIGHT_API_URL) --bank $(HINDSIGHT_BANK) \
 		--models "$(MENTAL_MODELS_FILE)" $$ARGS
 
-compass-update: ## Compass.md -> Shared Goals status/update | uses .env: SHARED_GOALS_API_BASE_URL, SHARED_GOALS_AGENT_KEY_ID, OBSIDIAN_VAULT_PATH
+compass-update: ## Compass.md -> Shared Goals status/update | reads .env: API base URL, agent key, vault path
 	@if [ ! -f "$(COMPASS_SCRIPTS)/compass-update.py" ]; then \
 		echo "Error: Shared Goals skill script not found: $(COMPASS_SCRIPTS)/compass-update.py"; \
 		echo "Run: make install"; \
 		exit 1; \
 	fi
-	@set -e; \
-	$(ensure_shared_goals_env) \
-	COMPASS_MD="$${OBSIDIAN_VAULT_PATH:-$(HOME)}/Compass.md"; \
-	if command -v uv >/dev/null 2>&1; then \
-		uv --project "$(SHARED_GOALS_SKILL_DIR)" run python "$(COMPASS_SCRIPTS)/compass-update.py" --compass-path "$$COMPASS_MD"; \
-	else \
-		python3 "$(COMPASS_SCRIPTS)/compass-update.py" --compass-path "$$COMPASS_MD"; \
+	@# The Compass note path: vault from .env, home directory otherwise. The .env
+	@# is not sourced or exported here — it is read by the same parser as every
+	@# other .env (env_file.load_env_file, stdlib) and reaches the script as one
+	@# environment variable. It is computed here because the home directory of
+	@# the process running make is not necessarily where the vault lives.
+	@# Run: the skill's uv project when it is around; the script's own
+	@# interpreter otherwise (it is stdlib, rich optional) — no environment swap.
+	@SHARED_GOALS_PYTHON="python3"; \
+	if [ -f "$(SHARED_GOALS_SKILL_DIR)/pyproject.toml" ] && command -v uv >/dev/null 2>&1; then \
+		SHARED_GOALS_PYTHON="uv --project $(SHARED_GOALS_SKILL_DIR) run python"; \
+	fi; \
+	COMPASS_MD="$$(python3 -c \
+		'import sys, pathlib; sys.path.insert(0, "$(COMPASS_SCRIPTS)"); import env_file; \
+vault = env_file.load_env_file("$(SHARED_GOALS_ENV_FILE)").get("OBSIDIAN_VAULT_PATH", "") or str(pathlib.Path.home()); \
+print(pathlib.Path(vault).expanduser() / "Compass.md")')"; \
+	echo "==> Compass: $$COMPASS_MD"; \
+	$$SHARED_GOALS_PYTHON "$(COMPASS_SCRIPTS)/compass-update.py" --compass-path "$$COMPASS_MD"
+
+shared-goals-profile: ## Shared Goals onboarding: asks only the .env values still missing, installs the vault terminal profile
+	@# The profile name is the SHARED_GOALS_PROFILE variable (default "Shared Goals").
+	@# All onboarding logic lives in the skill's script: which values are still
+	@# missing, what counts as an existing vault, what the Terminal plugin's
+	@# profile must look like (the plugin validates its shape strictly). What
+	@# stays here is the script path and the profile name: two workplace policies,
+	@# nothing more.
+	@if [ ! -f "$(SETUP_SCRIPT)" ]; then \
+		echo "Error: Shared Goals setup script not found: $(SETUP_SCRIPT)"; \
+		echo "Run: make install  (or set SHARED_GOALS_SKILL_DIR / SETUP_SCRIPT to a skill checkout)"; \
+		exit 1; \
 	fi
+	@python3 "$(SETUP_SCRIPT)" --env-file "$(SHARED_GOALS_ENV_FILE)" --workplace "$(CURDIR)" --profile-name "$(SHARED_GOALS_PROFILE)"
 
 publish: ## Interactive publish: optional commit, tag, push
 	@printf 'Check grammar of the working tree before publishing? [y/N] '; \
