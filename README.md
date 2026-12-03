@@ -11,9 +11,11 @@
 > 2. [shared-goals/instance](https://github.com/shared-goals/instance) — platform API, persistence, authentication, and backend tests.
 > 3. [shared-goals/skill](https://github.com/shared-goals/skill) — Hermes skill set and local client connector for agents.
 > 4. [shared-goals/text-forge](https://github.com/shared-goals/text-forge) — Markdown tooling, Obsidian helpers, publishing, inventory, and Hindsight projection.
-> 5. [bongiozzo/whattodo](https://github.com/bongiozzo/whattodo) — public WTD Markdown text and laptop operator workflow.
+> 5. [bongiozzo/whattodo](https://github.com/bongiozzo/whattodo) — the reference public WTD Markdown text and laptop operator workflow; a fork publishes its own site and the flow stays the same.
 >
-> This repository owns the public WTD Markdown text and the laptop operator workflow around it. The canonical component map lives in `shared-goals/prd`.
+> The canonical component map lives in `shared-goals/prd`.
+
+This repository owns the public WTD Markdown text and the laptop operator workflow around it.
 
 История его появления приведена в [самом начале](https://text.sharedgoals.ru/), а описание формата и процесса, который сложился в результате, в главе [«Жизнь как Текст»](https://text.sharedgoals.ru/p2-200-text#word).
 
