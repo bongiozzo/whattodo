@@ -1,7 +1,5 @@
 # Что мне делать? :-)
 
-Основная цель [нашего Текста](https://text.sharedgoals.ru/) — анализ и планирование деятельности, приносящей [радость и моменты счастья](https://text.sharedgoals.ru/p1-010-happiness#moments_of_happiness).
-
 ## Shared Goals Repository Map
 
 > [!NOTE]
@@ -14,8 +12,10 @@
 > 5. [bongiozzo/whattodo](https://github.com/bongiozzo/whattodo) — the reference public WTD Markdown text and laptop operator workflow; a fork publishes its own site and the flow stays the same.
 >
 > The canonical component map lives in `shared-goals/prd`.
+> 
+> This repository owns the public WTD Markdown text and the laptop operator workflow around it.
 
-This repository owns the public WTD Markdown text and the laptop operator workflow around it.
+Основная цель [нашего Текста](https://text.sharedgoals.ru/) — анализ и планирование деятельности, приносящей [радость и моменты счастья](https://text.sharedgoals.ru/p1-010-happiness#moments_of_happiness).
 
 История его появления приведена в [самом начале](https://text.sharedgoals.ru/), а описание формата и процесса, который сложился в результате, в главе [«Жизнь как Текст»](https://text.sharedgoals.ru/p2-200-text#word).
 
@@ -35,11 +35,11 @@ This repository owns the public WTD Markdown text and the laptop operator workfl
 
 Для локальной сборки потребуются:
 
-| Инструмент | Назначение | Установка |
-|---|---|---|
-| `make` | Запуск команд сборки | macOS/Linux: встроен. Windows: сначала установите [WSL](https://learn.microsoft.com/ru-ru/windows/wsl/install) |
-| `pandoc` | Сборка EPUB | macOS: `brew install pandoc` · Linux/WSL: `apt install pandoc` |
-| `uv` | Менеджер Python-пакетов | Устанавливается автоматически через `make install` |
+| Инструмент | Назначение              | Установка                                                                                                      |
+| ---------- | ----------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `make`     | Запуск команд сборки    | macOS/Linux: встроен. Windows: сначала установите [WSL](https://learn.microsoft.com/ru-ru/windows/wsl/install) |
+| `pandoc`   | Сборка EPUB             | macOS: `brew install pandoc` · Linux/WSL: `apt install pandoc`                                                 |
+| `uv`       | Менеджер Python-пакетов | Устанавливается автоматически через `make install`                                                             |
 
 **Windows** — стандартный путь: установить [WSL (Windows Subsystem for Linux)](https://learn.microsoft.com/ru-ru/windows/wsl/install), после чего выполнять все команды в терминале WSL — они будут работать так же, как на Linux.
 
