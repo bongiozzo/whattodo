@@ -58,9 +58,9 @@ COMMIT    ?=
 SINCE     ?=
 AFTER     ?=
 LIMIT     ?=
-# Default depth: with no scope variables the range is after the last ingest;
-# HEADS=<n> selects HEAD~N..HEAD.
-HEADS     ?= 1
+# With no scope variables the wrapper picks the range after the last ingest
+# (auto-scope from the bank); HEADS=<n> overrides that with HEAD~N..HEAD.
+HEADS     ?=
 FULL      ?= no
 
 # Variables filled by parsing the `make grammar <arg>` argument.
@@ -273,7 +273,7 @@ ingest: ## Hindsight: scope — after the last ingest by default | vars: AFTER=r
 	if [ -n "$(COMMIT)" ];       then ARGS="$$ARGS --commit $(COMMIT)"; fi; \
 	if [ -n "$(SINCE)" ];        then ARGS="$$ARGS --since $(SINCE)"; fi; \
 	if [ -n "$(AFTER)" ];        then ARGS="$$ARGS --after $(AFTER)"; fi; \
-	if [ -z "$(AFTER)$(SINCE)$(COMMIT)$(CHAPTER)" ] && [ "$(FULL)" != "yes" ]; then \
+	if [ -n "$(HEADS)" ] && [ -z "$(AFTER)$(SINCE)$(COMMIT)$(CHAPTER)" ] && [ "$(FULL)" != "yes" ]; then \
 	  ARGS="$$ARGS --after HEAD~$(HEADS)"; \
 	fi; \
 	if [ -n "$(LIMIT)" ];        then ARGS="$$ARGS --limit $(LIMIT)"; fi; \
