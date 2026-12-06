@@ -50,14 +50,14 @@ hindsight:
 - О поведенческих зависимостях: [Не оторваться! Почему наш мозг любит всё новое и так ли это хорошо в эпоху интернета](books/alter-ne-otorvatsya.md)
 - Про экономику всего, но что дальше?: [Экономика всего. Институты и общество: жизнь по правилам и без](books/auzan-ekonomika-vsego-instituty-i-obshchestvo-zhizn-po-pravilam-i-bez.md)
 
-/// details | Читаю (1)
+/// details | Читаю (2)
+- [Василий Аксёнов — Московская сага. В 3 книгах. Книга 1. Поколение зимы](books/aksenov-moskovskaya-saga.md)
 - [Владимир Плунгян — Почему языки такие разные](books/plungyan-pochemu-yazyki-takie-raznye.md)
 ///
 
-/// details | Хочу прочитать (42)
+/// details | Хочу прочитать (41)
 - [Наринэ Абгарян — Симон](books/abgaryan-simon.md)
 - [Алесь Адамович, Даниил Гранин — Блокадная книга](books/adamovich-blokadnaya-kniga.md)
-- [Василий Аксёнов — Московская сага. В 3 книгах. Книга 1. Поколение зимы](books/aksenov-moskovskaya-saga.md)
 - [Аристотель — Политика](books/aristotel-politika.md)
 - [Айзек Азимов — Академия](books/azimov-akademiya.md)
 - [Ричард Бах — Чайка Джонатан Ливингстон](books/bakh-chayka-dzhonatan-livingston.md)
@@ -170,7 +170,7 @@ hindsight:
 - [Артур Конан Дойл — Шерлок Холмс. Все повести и рассказы о сыщике № 1](books/doyl-sherlok-kholms.md)
 - [Артур Конан Дойл — Все приключения Шерлока Холмса](books/doyl-vse-priklyucheniya-sherloka-kholmsa.md)
 - [Артур Конан Дойл — Записки о Шерлоке Холмсе](books/doyl-zapiski-o-sherloke-kholmse.md)
-- [Артур Конан Дойл — Затерянный мир](books/doyl-zateryannyy-mir.md)
+- [Артур Конан Дойл, Джером К. Джером — Затерянный мир](books/doyl-zateryannyy-mir.md)
 - [Денис Драгунский, Виктор Драгунский — Денискины рассказы: о том, как всё было на самом деле](books/dragunskiy-deniskiny-rasskazy.md)
 - [Марина и Сергей Дяченко — Цифровой](books/dyachenko-tsifrovoy.md)
 - [Марина и Сергей Дяченко — Vita Nostra](books/dyachenko-vita-nostra.md)
