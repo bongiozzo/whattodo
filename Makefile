@@ -6,7 +6,7 @@
 #
 # Running `make` with no target shows this help (see `help` target below).
 
-.PHONY: all epub site serve clean help install publish obsidian ingest ingest-scope mental-models compass-update shared-goals-profile grammar books
+.PHONY: all epub serve clean help install publish obsidian ingest compass-update shared-goals-profile grammar books
 .DEFAULT_GOAL := help
 
 #--- Machinery location -----------------------------------------------------------
@@ -27,9 +27,7 @@ COMPASS_SCRIPTS        ?= $(SHARED_GOALS_SKILL_DIR)/shared-goals/scripts
 SETUP_SCRIPT           ?= $(COMPASS_SCRIPTS)/setup_shared_goals.py
 
 HINDSIGHT_WRAPPER     ?= $(TEXT_FORGE_DIR)/scripts/hindsight-wtd-ingest-wrapper.py
-MENTAL_MODELS_SCRIPT  ?= $(TEXT_FORGE_DIR)/scripts/hindsight-mental-models.py
 GRAMMAR_RUN_SCRIPT    ?= $(TEXT_FORGE_DIR)/scripts/grammar-run.py
-MENTAL_MODELS_FILE    ?= $(CURDIR)/MentalModels.yaml
 SHARED_GOALS_ENV_FILE ?= $(CURDIR)/.env
 
 #--- Workplace policy (what only the owner may choose) ---------------------------
@@ -51,7 +49,8 @@ GRAMMAR_SCOPE         ?= wtd
 SHARED_GOALS_PROFILE ?= Shared Goals
 
 # Ingest scope — the variables of one target (see `make ingest`); flag
-# compatibility is validated by the wrapper, which also prints it on `make ingest-scope`.
+# compatibility is validated by the wrapper, which prints the full grammar
+# when it refuses a combination.
 CHAPTER ?=
 SECTION   ?=
 COMMIT    ?=
@@ -95,10 +94,12 @@ help: ## Show available make targets
 	@awk 'BEGIN {FS = ":.*?## "}; \
 		/^##@/ { printf "\n%s\n", substr($$0, 5); next } \
 		/^[a-zA-Z0-9_-]+:.*?##/ { \
-			n = split($$2, parts, " \\| "); \
-			printf "  make %-12s %s\n", $$1, parts[1]; \
-			for (i = 2; i <= n; i++) printf "%20s%s\n", "", parts[i]; \
+			n = split($$2, parts, " \| "); \
+			printf "  make %-20s %s\n", $$1, parts[1]; \
+			for (i = 2; i <= n; i++) printf "%28s%s\n", "", parts[i]; \
 		}' $(MAKEFILE_LIST)
+	@echo ""
+	@echo "Workflows live in agent skills: wtd-books (books), wtd-memory (ingest), wtd-changelog (digests)."
 
 ##@ Environment
 
@@ -188,6 +189,20 @@ src = importlib.resources.files('text_forge.obsidian') / 'scripts'; \
 [(shutil.copy2(str(src / n), f'obsidian/scripts/{n}'), print(f'  updated obsidian/scripts/{n}')) \
   for n in ('insert_block.js', 'insert_image.js', 'insert_link.js')]"
 
+shared-goals-profile: ## Shared Goals onboarding: fill missing .env values, install the vault Terminal profile
+	@# The profile name is the SHARED_GOALS_PROFILE variable (default "Shared Goals").
+	@# All onboarding logic lives in the skill's script: which values are still
+	@# missing, what counts as an existing vault, what the Terminal plugin's
+	@# profile must look like (the plugin validates its shape strictly). What
+	@# stays here is the script path and the profile name: two workplace policies,
+	@# nothing more.
+	@if [ ! -f "$(SETUP_SCRIPT)" ]; then \
+		echo "Error: Shared Goals setup script not found: $(SETUP_SCRIPT)"; \
+		echo "Run: make install  (or set SHARED_GOALS_SKILL_DIR / SETUP_SCRIPT to a skill checkout)"; \
+		exit 1; \
+	fi
+	@python3 "$(SETUP_SCRIPT)" --env-file "$(SHARED_GOALS_ENV_FILE)" --workplace "$(CURDIR)" --profile-name "$(SHARED_GOALS_PROFILE)"
+
 ##@ Build
 
 serve: ## Run local preview server (fast, no EPUB)
@@ -206,32 +221,16 @@ epub: ## Build EPUB only
 books: ## Regenerate text/books/*.md from livelib (fresh export + curation)
 	uv run --project $(TEXT_FORGE_DIR) python -m text_forge.wtd_books_build $(CURDIR)
 
-clean-cache: ## Drop livelib crawl caches (editions/works) — next build re-reads pages from livelib
-	rm -f livelib-export/editions-cache.json livelib-export/works-cache.json
-	@echo "caches dropped — next make books re-reads edition cards/contents"
-
-site: ## Build MkDocs site + EPUB
+all: ## Build MkDocs site + EPUB
 	MKDOCS_GIT_COMMITTERS_ENABLED=false uv run text-forge build --config mkdocs.yml
 
-all: ## Build everything (EPUB + site)
-	MKDOCS_GIT_COMMITTERS_ENABLED=false uv run text-forge build --config mkdocs.yml
-
-clean: ## Remove build artifacts
+clean: ## Remove build artifacts + livelib caches — next make books re-reads livelib pages
 	rm -rf build/ public/
+	rm -f livelib-export/editions-cache.json livelib-export/works-cache.json
 
-##@ Content workflows
+##@ Text quality
 
-summary: ## Prepare summary source (then run summarize prompt)
-	@mkdir -p build
-	uv run python $(TEXT_FORGE_DIR)/scripts/mkdocs-combine.py mkdocs.yml \
-		--mode summary \
-		--exclude p3-summary.md \
-		--index-output build/heading_index.json \
-		> build/summary_source.md
-	@echo "✓ Source prepared: build/summary_source.md + build/heading_index.json"
-	@echo "→ Then: env -u VIRTUAL_ENV uv run --project $(TEXT_FORGE_DIR) python $(TEXT_FORGE_DIR)/scripts/job.py --prompt summarize --input build/summary_source.md --out build/summary-job.md"
-
-grammar: ## Grammar check: <file.md> — that file whole, <sha> — since that commit inclusive, no argument — working tree | vars: GRAMMAR_SCOPE=wtd|all, GRAMMAR_RUNNER=pi|stub
+grammar: ## Grammar check: <file.md> — whole file, <sha> — since that commit, no argument — working tree | vars: GRAMMAR_SCOPE=wtd|all, GRAMMAR_RUNNER=pi|stub
 	@# Three scopes through one target: working tree, ref, file. Parsing `<arg>`
 	@# is the only logic that stays here: only the side standing in the working
 	@# directory can tell an existing path from a ref name.
@@ -253,14 +252,14 @@ grammar: ## Grammar check: <file.md> — that file whole, <sha> — since that c
 	@# A file outside the working directory: the wtd scope does not find it, and
 	@# the runner says so in its own words — not paraphrased here.
 
-##@ Publishing
+##@ Memory & platform
 
 # Manual bank wipe (also via a text-forge script, preview without --yes):
 #   env -u VIRTUAL_ENV uv run --project $(TEXT_FORGE_DIR) python \
 #     $(TEXT_FORGE_DIR)/scripts/hindsight-wipe-documents-by-tag.py \
 #     --api-url $(HINDSIGHT_API_URL) --bank $(HINDSIGHT_BANK) --tag wtd --tag current \
 #     [--tag chapter:<slug>] [--yes]
-ingest: ## Hindsight: scope — after the last ingest by default | vars: AFTER=ref, HEADS=n, COMMIT=ref, CHAPTER=slug SECTION=anchor, FULL=yes, APPLY=yes | flag compatibility: make ingest-scope
+ingest: ## Hindsight reingest — delta after the last ingest by default | vars: AFTER=ref, HEADS=n, COMMIT=ref, CHAPTER=slug SECTION=anchor, FULL=yes, APPLY=yes
 	@if [ ! -f "$(HINDSIGHT_WRAPPER)" ]; then \
 		echo "Error: Hindsight wrapper not found: $(HINDSIGHT_WRAPPER)"; \
 		echo "Run: make install"; \
@@ -280,34 +279,6 @@ ingest: ## Hindsight: scope — after the last ingest by default | vars: AFTER=r
 	if [ "$(APPLY)" = "yes" ];   then ARGS="$$ARGS --yes"; fi; \
 	echo "==> Hindsight"; \
 	env -u VIRTUAL_ENV uv run --project "$(TEXT_FORGE_DIR)" python "$(HINDSIGHT_WRAPPER)" $$ARGS
-	@echo "   (flag compatibility: make ingest-scope)"
-
-ingest-scope: ## Print the Hindsight scope grammar (which flags combine)
-	@if [ ! -f "$(HINDSIGHT_WRAPPER)" ]; then \
-		echo "Error: Hindsight wrapper not found: $(HINDSIGHT_WRAPPER)"; \
-		echo "Run: make install"; \
-		exit 1; \
-	fi
-	@env -u VIRTUAL_ENV uv run --project "$(TEXT_FORGE_DIR)" python "$(HINDSIGHT_WRAPPER)" \
-		--root "$(CURDIR)" --scope
-	@# The grammar lives in the wrapper — the source of truth about scopes; the
-	@# target only relays it to the terminal instead of restating someone else's
-	@# rules here.
-
-mental-models: ## MentalModels.yaml -> Hindsight mental models | vars: APPLY=yes to write (default: preview)
-	@if [ ! -f "$(MENTAL_MODELS_SCRIPT)" ]; then \
-		echo "Error: script not found: $(MENTAL_MODELS_SCRIPT)"; \
-		exit 1; \
-	fi
-	@if [ ! -f "$(MENTAL_MODELS_FILE)" ]; then \
-		echo "Error: models file not found: $(MENTAL_MODELS_FILE)"; \
-		exit 1; \
-	fi
-	@if [ "$(APPLY)" = "yes" ]; then MODE="live"; ARGS="--yes"; else MODE="preview"; ARGS=""; fi; \
-	echo "==> Mental models $$MODE"; \
-	env -u VIRTUAL_ENV uv run python "$(MENTAL_MODELS_SCRIPT)" \
-		--api-url $(HINDSIGHT_API_URL) --bank $(HINDSIGHT_BANK) \
-		--models "$(MENTAL_MODELS_FILE)" $$ARGS
 
 compass-update: ## Compass.md -> Shared Goals status/update | reads .env: API base URL, agent key, vault path
 	@if [ ! -f "$(COMPASS_SCRIPTS)/compass-update.py" ]; then \
@@ -338,19 +309,7 @@ print(pathlib.Path(vault).expanduser() / "Compass.md")')"; \
 	echo "==> Compass: $$COMPASS_MD"; \
 	$$SHARED_GOALS_PYTHON "$(COMPASS_SCRIPTS)/compass-update.py" --env-file "$(SHARED_GOALS_ENV_FILE)" --compass-path "$$COMPASS_MD"
 
-shared-goals-profile: ## Shared Goals onboarding: asks only the .env values still missing, installs the vault terminal profile
-	@# The profile name is the SHARED_GOALS_PROFILE variable (default "Shared Goals").
-	@# All onboarding logic lives in the skill's script: which values are still
-	@# missing, what counts as an existing vault, what the Terminal plugin's
-	@# profile must look like (the plugin validates its shape strictly). What
-	@# stays here is the script path and the profile name: two workplace policies,
-	@# nothing more.
-	@if [ ! -f "$(SETUP_SCRIPT)" ]; then \
-		echo "Error: Shared Goals setup script not found: $(SETUP_SCRIPT)"; \
-		echo "Run: make install  (or set SHARED_GOALS_SKILL_DIR / SETUP_SCRIPT to a skill checkout)"; \
-		exit 1; \
-	fi
-	@python3 "$(SETUP_SCRIPT)" --env-file "$(SHARED_GOALS_ENV_FILE)" --workplace "$(CURDIR)" --profile-name "$(SHARED_GOALS_PROFILE)"
+##@ Publishing
 
 publish: ## Interactive publish: optional commit, tag, push
 	@printf 'Check grammar of the working tree before publishing? [y/N] '; \
