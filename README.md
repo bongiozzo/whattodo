@@ -17,7 +17,6 @@
 
 Основная цель [нашего Текста](https://text.sharedgoals.ru/) — анализ и планирование деятельности, приносящей [радость и моменты счастья](https://text.sharedgoals.ru/p1-010-happiness#moments_of_happiness).
 
-Текст — часть платформы [Shared Goals](https://github.com/shared-goals/prd): репозиторий зарегистрирован в ней как публичный манифест автора (`users.public_repo`), а платформа отвечает на `GET /api/v1/texts`.
 
 История его появления приведена в [самом начале](https://text.sharedgoals.ru/), а описание формата и процесса, который сложился в результате, в главе [«Жизнь как Текст»](https://text.sharedgoals.ru/p2-200-text#word).
 
