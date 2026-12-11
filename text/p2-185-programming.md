@@ -855,10 +855,11 @@ Adobe Stock продолжают продавать мои фотографии,
 
 Пусть «душнит» понемногу и [поправляет меня](https://github.com/shared-goals/skill/blob/main/english-practice/SKILL.md)!
 
-Вот и получается, что я [загоняю Шага в рамки](#yagni_kiss_dry), а он, в свою очередь, ограничивает меня.
+Получается, что я [задаю рамки Шагу](#yagni_kiss_dry), а он корректирует меня.
 [Обоюдный harness](p2-180-sharedgoals.md#agent_harness) получается.
 
 Так победим!
+:-)
 
 #### Текст {#vibe_text}
 
