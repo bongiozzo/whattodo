@@ -6,7 +6,7 @@
 #
 # Running `make` with no target shows this help (see `help` target below).
 
-.PHONY: all epub serve clean help install publish obsidian ingest compass-update shared-goals-profile grammar books
+.PHONY: all epub serve clean help install publish obsidian ingest compass-update shared-goals-profile grammar books books-merge
 .DEFAULT_GOAL := help
 
 #--- Machinery location -----------------------------------------------------------
@@ -86,6 +86,16 @@ ifeq (grammar,$(firstword $(MAKECMDGOALS)))
     endif
   else
     GRAMMAR_MODE := working
+  endif
+endif
+
+# `make books-merge <note1> <note2>`: the note paths are make goals too, so
+# they are swallowed as no-op targets and handed to the text-forge command.
+ifeq (books-merge,$(firstword $(MAKECMDGOALS)))
+  BOOKS_MERGE_ARGS := $(wordlist 2,$(words $(MAKECMDGOALS)),$(MAKECMDGOALS))
+  ifneq ($(BOOKS_MERGE_ARGS),)
+    $(foreach _arg,$(BOOKS_MERGE_ARGS),$(eval $(_arg):;@:))
+    $(eval .PHONY: $(BOOKS_MERGE_ARGS))
   endif
 endif
 
@@ -220,6 +230,9 @@ epub: ## Build EPUB only
 
 books: ## Regenerate text/books/*.md from livelib (fresh export + curation)
 	uv run --project $(TEXT_FORGE_DIR) python -m text_forge.wtd_books_build $(CURDIR)
+
+books-merge: ## Merge two generated book notes into one via books_curation.yml: <note1.md> <note2.md>
+	uv run --project $(TEXT_FORGE_DIR) python -m text_forge.cli books merge $(BOOKS_MERGE_ARGS)
 
 all: ## Build MkDocs site + EPUB
 	MKDOCS_GIT_COMMITTERS_ENABLED=false uv run text-forge build --config mkdocs.yml
