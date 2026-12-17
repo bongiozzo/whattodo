@@ -3,7 +3,8 @@ title: "Московская сага. В 3 книгах. Книга 1. Поко
 author: Василий Аксёнов
 tags:
   - book
-status: reading
+my_mark: 9
+status: read
 livelib_book: "https://www.livelib.ru/book/1000444845"
 ---
 
