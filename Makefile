@@ -6,7 +6,7 @@
 #
 # Running `make` with no target shows this help (see `help` target below).
 
-.PHONY: all epub serve clean help install publish obsidian ingest compass-update shared-goals-profile grammar books books-merge
+.PHONY: site epub serve clean help install publish ingest grammar books
 .DEFAULT_GOAL := help
 
 #--- Machinery location -----------------------------------------------------------
@@ -23,12 +23,10 @@
 # stays here is make-argument parsing and workplace policy only.
 TEXT_FORGE_DIR           ?= ../text-forge
 SHARED_GOALS_SKILL_DIR ?= ../shared-goals-skill
-COMPASS_SCRIPTS        ?= $(SHARED_GOALS_SKILL_DIR)/shared-goals/scripts
-SETUP_SCRIPT           ?= $(COMPASS_SCRIPTS)/setup_shared_goals.py
+SETUP_SCRIPT           ?= $(SHARED_GOALS_SKILL_DIR)/shared-goals/scripts/setup_shared_goals.py
 
 HINDSIGHT_WRAPPER     ?= $(TEXT_FORGE_DIR)/scripts/hindsight-wtd-ingest-wrapper.py
 GRAMMAR_RUN_SCRIPT    ?= $(TEXT_FORGE_DIR)/scripts/grammar-run.py
-SHARED_GOALS_ENV_FILE ?= $(CURDIR)/.env
 
 #--- Workplace policy (what only the owner may choose) ---------------------------
 # Writes to the platform/bank are off by default: preview first, APPLY=yes writes.
@@ -89,13 +87,14 @@ ifeq (grammar,$(firstword $(MAKECMDGOALS)))
   endif
 endif
 
-# `make books-merge <note1> <note2>`: the note paths are make goals too, so
+# `make books [merge <note1> <note2>]`: the arguments are make goals too, so
 # they are swallowed as no-op targets and handed to the text-forge command.
-ifeq (books-merge,$(firstword $(MAKECMDGOALS)))
-  BOOKS_MERGE_ARGS := $(wordlist 2,$(words $(MAKECMDGOALS)),$(MAKECMDGOALS))
-  ifneq ($(BOOKS_MERGE_ARGS),)
-    $(foreach _arg,$(BOOKS_MERGE_ARGS),$(eval $(_arg):;@:))
-    $(eval .PHONY: $(BOOKS_MERGE_ARGS))
+# No arguments rebuilds text/books from livelib.
+ifeq (books,$(firstword $(MAKECMDGOALS)))
+  BOOKS_ARGS := $(wordlist 2,$(words $(MAKECMDGOALS)),$(MAKECMDGOALS))
+  ifneq ($(BOOKS_ARGS),)
+    $(foreach _arg,$(BOOKS_ARGS),$(eval $(_arg):;@:))
+    $(eval .PHONY: $(BOOKS_ARGS))
   endif
 endif
 
@@ -104,7 +103,7 @@ help: ## Show available make targets
 	@awk 'BEGIN {FS = ":.*?## "}; \
 		/^##@/ { printf "\n%s\n", substr($$0, 5); next } \
 		/^[a-zA-Z0-9_-]+:.*?##/ { \
-			n = split($$2, parts, " \| "); \
+			n = split($$2, parts, " [|] "); \
 			printf "  make %-20s %s\n", $$1, parts[1]; \
 			for (i = 2; i <= n; i++) printf "%28s%s\n", "", parts[i]; \
 		}' $(MAKEFILE_LIST)
@@ -113,7 +112,7 @@ help: ## Show available make targets
 
 ##@ Environment
 
-install: ## Bootstrap: uv, pandoc, text-forge + shared-goals/skill, uv sync
+install: ## Bootstrap: uv, pandoc, text-forge, shared-goals/skill, Obsidian, `sg`
 	@# --- uv ---
 	@if command -v uv >/dev/null 2>&1; then \
 		echo "  ok    uv $$(uv --version)"; \
@@ -164,10 +163,16 @@ install: ## Bootstrap: uv, pandoc, text-forge + shared-goals/skill, uv sync
 	fi
 	@# --- Python deps ---
 	uv sync --upgrade
-	@# --- Shared Goals integration (asks only when .env is incomplete) ---
-	@$(MAKE) --no-print-directory shared-goals-profile
-
-obsidian: install ## Set up Obsidian: Templater plugin, scripts, hotkeys
+	@# --- Shared Goals: asks only when .env is incomplete, then offers `sg` ---
+	@# All onboarding logic lives in the skill's script; the workplace names
+	@# only its own .env and the vault profile.
+	@if [ ! -f "$(SETUP_SCRIPT)" ]; then \
+		echo "Error: Shared Goals setup script not found: $(SETUP_SCRIPT)"; \
+		echo "Run with SHARED_GOALS_SKILL_DIR pointing at a skill checkout"; \
+		exit 1; \
+	fi
+	@python3 "$(SETUP_SCRIPT)" --env-file "$(CURDIR)/.env" --workplace "$(CURDIR)" --profile-name "$(SHARED_GOALS_PROFILE)"
+	@# --- Obsidian: Templater plugin, scripts, hotkeys (skips what is installed) ---
 	@mkdir -p .obsidian/plugins/templater-obsidian
 	@if [ -f .obsidian/plugins/templater-obsidian/main.js ]; then \
 		echo "  skip  Templater plugin already installed (.obsidian/plugins/templater-obsidian/main.js exists)"; \
@@ -199,20 +204,6 @@ src = importlib.resources.files('text_forge.obsidian') / 'scripts'; \
 [(shutil.copy2(str(src / n), f'obsidian/scripts/{n}'), print(f'  updated obsidian/scripts/{n}')) \
   for n in ('insert_block.js', 'insert_image.js', 'insert_link.js')]"
 
-shared-goals-profile: ## Shared Goals onboarding: fill missing .env values, install the vault Terminal profile
-	@# The profile name is the SHARED_GOALS_PROFILE variable (default "Shared Goals").
-	@# All onboarding logic lives in the skill's script: which values are still
-	@# missing, what counts as an existing vault, what the Terminal plugin's
-	@# profile must look like (the plugin validates its shape strictly). What
-	@# stays here is the script path and the profile name: two workplace policies,
-	@# nothing more.
-	@if [ ! -f "$(SETUP_SCRIPT)" ]; then \
-		echo "Error: Shared Goals setup script not found: $(SETUP_SCRIPT)"; \
-		echo "Run: make install  (or set SHARED_GOALS_SKILL_DIR / SETUP_SCRIPT to a skill checkout)"; \
-		exit 1; \
-	fi
-	@python3 "$(SETUP_SCRIPT)" --env-file "$(SHARED_GOALS_ENV_FILE)" --workplace "$(CURDIR)" --profile-name "$(SHARED_GOALS_PROFILE)"
-
 ##@ Build
 
 serve: ## Run local preview server (fast, no EPUB)
@@ -228,13 +219,14 @@ serve: ## Run local preview server (fast, no EPUB)
 epub: ## Build EPUB only
 	uv run text-forge epub --config mkdocs.yml
 
-books: ## Regenerate text/books/*.md from livelib (fresh export + curation)
-	uv run --project $(TEXT_FORGE_DIR) python -m text_forge.wtd_books_build $(CURDIR)
+books: ## Rebuild text/books/*.md from livelib (fresh export + curation) | books merge <note1.md> <note2.md> merges two book notes
+	@if [ -n "$(BOOKS_ARGS)" ]; then \
+		uv run --project $(TEXT_FORGE_DIR) python -m text_forge.cli books $(BOOKS_ARGS); \
+	else \
+		uv run --project $(TEXT_FORGE_DIR) python -m text_forge.wtd_books_build $(CURDIR); \
+	fi
 
-books-merge: ## Merge two generated book notes into one via books_curation.yml: <note1.md> <note2.md>
-	uv run --project $(TEXT_FORGE_DIR) python -m text_forge.cli books merge $(BOOKS_MERGE_ARGS)
-
-all: ## Build MkDocs site + EPUB
+site: ## Build MkDocs site + EPUB
 	MKDOCS_GIT_COMMITTERS_ENABLED=false uv run text-forge build --config mkdocs.yml
 
 clean: ## Remove build artifacts + livelib caches — next make books re-reads livelib pages
@@ -292,35 +284,6 @@ ingest: ## Hindsight reingest — delta after the last ingest by default | vars:
 	if [ "$(APPLY)" = "yes" ];   then ARGS="$$ARGS --yes"; fi; \
 	echo "==> Hindsight"; \
 	env -u VIRTUAL_ENV uv run --project "$(TEXT_FORGE_DIR)" python "$(HINDSIGHT_WRAPPER)" $$ARGS
-
-compass-update: ## Compass.md -> Shared Goals status/update | reads .env: API base URL, agent key, vault path
-	@if [ ! -f "$(COMPASS_SCRIPTS)/compass-update.py" ]; then \
-		echo "Error: Shared Goals skill script not found: $(COMPASS_SCRIPTS)/compass-update.py"; \
-		echo "Run: make install"; \
-		exit 1; \
-	fi
-	@# The Compass note path: vault from .env, home directory otherwise. The .env
-	@# is not sourced or exported here — it is read by the same parser as every
-	@# other .env (env_file.load_env_file, stdlib) and reaches the script as one
-	@# environment variable. It is computed here because the home directory of
-	@# the process running make is not necessarily where the vault lives.
-	@# The runner: the skill's uv project is its scripts/ directory (the
-	@# pyproject with pyyaml/rich lives there, not at the repo root). PATH
-	@# initialization for non-interactive shells (the vault's Terminal profile)
-	@# is owned by the profile command itself — generated by the skill's
-	@# setup script — so here a plain `command -v uv` is enough.
-	@SHARED_GOALS_PYTHON="python3"; \
-	if command -v uv >/dev/null 2>&1 && [ -f "$(COMPASS_SCRIPTS)/pyproject.toml" ]; then \
-		SHARED_GOALS_PYTHON="uv --project $(COMPASS_SCRIPTS) run python"; \
-	else \
-		echo "  warn  uv not found (or the skill scripts are not a uv project) — falling back to python3; platform deps may be missing (run: make install)"; \
-	fi; \
-	COMPASS_MD="$$(python3 -c \
-		'import sys, pathlib; sys.path.insert(0, "$(COMPASS_SCRIPTS)"); import env_file; \
-vault = env_file.load_env_file("$(SHARED_GOALS_ENV_FILE)").get("OBSIDIAN_VAULT_PATH", "") or str(pathlib.Path.home()); \
-print(pathlib.Path(vault).expanduser() / "Compass.md")')"; \
-	echo "==> Compass: $$COMPASS_MD"; \
-	$$SHARED_GOALS_PYTHON "$(COMPASS_SCRIPTS)/compass-update.py" --env-file "$(SHARED_GOALS_ENV_FILE)" --compass-path "$$COMPASS_MD"
 
 ##@ Publishing
 
@@ -418,10 +381,3 @@ publish: ## Interactive publish: optional commit, tag, push
 			;; \
 	esac
 
-# >>> text-forge (generated)
-# Generated by `text-forge install --apply`; edit outside the markers.
-# Deps come from PyPI via uv, so this works without a local checkout.
-.PHONY: build
-build: ## build via text-forge
-	uv run --with sg-text-forge text-forge build
-# <<< text-forge (generated)

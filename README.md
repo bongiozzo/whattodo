@@ -220,13 +220,13 @@ Actions эти уже настроены, работают в нашем про�
 
 ![Редактирование в Obsidian](https://text.sharedgoals.ru/img/obsidian.gif)
 
-**Настройка Obsidian одной командой**
+**Настройка Obsidian**
 
 ```bash
-make obsidian
+make install
 ```
 
-Команда выполняет следующие шаги (пропуская уже выполненные):
+Настройка Obsidian — часть установки. Она выполняет следующие шаги (пропуская уже выполненные):
 
 1. Скачивает актуальную версию плагина Templater в `.obsidian/plugins/templater-obsidian/`.
 2. Прописывает пути для шаблонов и скриптов:
@@ -276,10 +276,14 @@ OBSIDIAN_VAULT_PATH="/Users/example/Library/Mobile Documents/iCloud~md~obsidian/
 После этого можно обновить приватный `Compass.md` из платформы:
 
 ```bash
-make compass-update
+sg compass          # обновить Compass.md, затем вопросы о коммитах и черновиках; `sg` без аргументов — та же команда
+sg join <goal_id>   # присоединиться к цели
+sg help             # список команд
 ```
 
-Команда вызывает коннектор из `shared-goals/skill`. Сгенерированная секция `Compass.md` ровно одна: `## Shared Goals` — она перезаписывается из платформы. Весь остальной контент заметки (преамбула, `## Quick Tasks` и любые пользовательские секции) сохраняется дословно при каждом обновлении; при первой генерации файла создаётся пустая `## Quick Tasks`.
+`sg` — shell-функция из `shared-goals/skill`; её предлагает добавить в `~/.zshrc` команда `make install`. Функция сама находит `.env` репозитория и скрипты скилла, поэтому отдельной цели в `make` нет.
+
+Команда вызывает коннектор из `shared-goals/skill`. Сгенерированные секции `Compass.md`: `## Shared Goals` и, пока есть черновики, `## Requested instructions` — они перезаписываются из платформы. Весь остальной контент заметки (преамбула, `## Quick Tasks` и любые пользовательские секции) сохраняется дословно при каждом обновлении; при первой генерации файла создаётся пустая `## Quick Tasks`.
 
 Отмеченные `[x]` пункты коннектор предложит записать как коммиты (интерактивно, с подтверждением). Новая строка, вставленная вручную под целью в `## Shared Goals` — с чекбоксом или без, — будет предложена к добавлению в next steps цели (planning-коммит: `kind=planning`, пустой `done`, минута по умолчанию); при отказе строка переезжает в `## Quick Tasks` и не теряется.
 
@@ -316,13 +320,9 @@ make compass-update
 
 При согласии спросит три обязательных значения — URL платформы, agent key id и путь к приватному vault — и сохранит их в `.env`. Отказ — честный skip: репозиторий полноценно живёт и без интеграции. Повторный `make install` на настроенной машине вопросов не задаёт.
 
-При настроенной интеграции `make install` также ставит (или обновляет) профиль терминала **«Shared Goals»** в конфиг Terminal-плагина приватного vault — для этого нужен публичный плагин [Terminal](https://github.com/polyipseity/obsidian-terminal) из community plugins. Профиль пишется в `<vault>/.obsidian/plugins/terminal/data.json`; чужие профили и остальные настройки плагина не трогаются, первая установка оставляет рядом резервную копию `data.json.bak`. Профиль можно переустановить отдельно:
+При настроенной интеграции `make install` также ставит (или обновляет) профиль терминала **«Shared Goals»** в конфиг Terminal-плагина приватного vault — для этого нужен публичный плагин [Terminal](https://github.com/polyipseity/obsidian-terminal) из community plugins. Профиль пишется в `<vault>/.obsidian/plugins/terminal/data.json`; чужие профили и остальные настройки плагина не трогаются, первая установка оставляет рядом резервную копию `data.json.bak`.
 
-```bash
-make shared-goals-profile
-```
-
-После установки **перезапустите Obsidian** — плагин читает свой конфиг при старте. Запуск: палитра команд → терминал с профилем «Shared Goals»: интерактивный `make compass-update` прямо в окне приватного vault.
+После установки **перезапустите Obsidian** — плагин читает свой конфиг при старте. Запуск: палитра команд → терминал с профилем «Shared Goals»: та же команда `sg` прямо в окне приватного vault.
 
 [![Built with Material for MkDocs](https://img.shields.io/badge/Material_for_MkDocs-526CFE?style=for-the-badge&logo=MaterialForMkDocs&logoColor=white)](https://squidfunk.github.io/mkdocs-material/)
 

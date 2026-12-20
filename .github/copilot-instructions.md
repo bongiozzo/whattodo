@@ -11,10 +11,9 @@
 
 ## Common workflows (use these commands)
 - Show all available targets (grouped by category): `make` or `make help`
-- Build everything (EPUB + site): `make all`
+- Build everything (EPUB + site): `make site`
 - Fast local preview (no EPUB/pandoc): `make serve`
 - Build EPUB only: `make epub`
-- Build site (also generates EPUB first): `make site`
 - Clean outputs: `make clean`
 
 ## Project conventions that matter
