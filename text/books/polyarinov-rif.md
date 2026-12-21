@@ -1,6 +1,6 @@
 ---
 title: "Риф"
-author: Алексей Поляринов, Лена Бонд
+author: Алексей Поляринов
 tags:
   - book
 my_mark: 8
