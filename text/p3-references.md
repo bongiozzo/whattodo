@@ -50,8 +50,7 @@ hindsight:
 - О поведенческих зависимостях: [Не оторваться! Почему наш мозг любит всё новое и так ли это хорошо в эпоху интернета](books/alter-ne-otorvatsya.md)
 - Про экономику всего, но что дальше?: [Экономика всего. Институты и общество: жизнь по правилам и без](books/auzan-ekonomika-vsego-instituty-i-obshchestvo-zhizn-po-pravilam-i-bez.md)
 
-/// details | Читаю (2)
-- [Наринэ Абгарян — Симон](books/abgaryan-simon.md)
+/// details | Читаю (1)
 - [Владимир Плунгян — Почему языки такие разные](books/plungyan-pochemu-yazyki-takie-raznye.md)
 ///
 
@@ -99,10 +98,11 @@ hindsight:
 - [Евгений Александрович Жуков — Бросающий камушки](books/zhukov-brosayushchiy-kamushki.md)
 ///
 
-/// details | Прочтённые (303)
+/// details | Прочтённые (304)
 - [Кобо Абэ — Четвертый ледниковый период](books/abe-chetvertyy-lednikovyy-period.md)
 - [Наринэ Абгарян — Люди, которые всегда со мной](books/abgaryan-lyudi-kotorye-vsegda-so-mnoy.md)
 - [Наринэ Абгарян — Манюня пишет фантастичЫскЫй роман](books/abgaryan-manyunya-pishet-fantastichyskyy-roman.md)
+- [Наринэ Абгарян — Симон](books/abgaryan-simon.md)
 - [Фрэнк Уильям Абигнейл, Стэн Реддинг — Поймай меня, если сможешь. Реальная история самого неуловимого мошенника за всю историю преступлений](books/abigneyl-poymay-menya-esli-smozhesh.md)
 - [Василий Аксёнов — Московская сага. В 3 книгах. Книга 1. Поколение зимы](books/aksenov-moskovskaya-saga.md)
 - [Борис Акунин — Алмазная колесница](books/akunin-almaznaya-kolesnitsa.md)
