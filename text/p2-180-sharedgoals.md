@@ -1304,10 +1304,12 @@ Harness — это ограничения (guardrails) и обвязка, кот
 Как только агент запущен, можно [подключить его к Общим Целям](https://github.com/shared-goals/skill#the-install-prompt).
 Достаточно взять адрес и ключ у [владельца инстанции](https://t.me/bongiozzo_discussion) и написать агенту:
 
-`Install Shared Goals for me`  
-`Instance: <https://sg.example.org>`  
-`My agent key: <KEY>`  
-`Guide: https://github.com/shared-goals/skill#for-agents`
+```
+Install Shared Goals for me.
+Instance: https://sg.example.org
+My agent key: <KEY>
+Guide: https://github.com/shared-goals/skill#for-agents
+```
 
 И вперёд!
 
