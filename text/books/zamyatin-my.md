@@ -6,7 +6,4 @@ tags:
 my_mark: 4
 status: unread
 livelib_book: "https://www.livelib.ru/book/1000469874"
-livelib_editions:
-  - "https://www.livelib.ru/book/1000320425"
-  - "https://www.livelib.ru/book/1009002958"
 ---

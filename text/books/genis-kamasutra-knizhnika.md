@@ -7,7 +7,6 @@ status: unread
 livelib_book: "https://www.livelib.ru/book/1003527545"
 livelib_editions:
   - "https://www.livelib.ru/book/1000714937"
-  - "https://www.livelib.ru/book/1009344658"
 ---
 
 ## Цитаты

@@ -5,8 +5,6 @@ tags:
   - book
 status: unread
 livelib_book: "https://www.livelib.ru/book/1000965163"
-livelib_editions:
-  - "https://www.livelib.ru/book/1010788457"
 ---
 
 ## Цитаты

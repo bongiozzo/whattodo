@@ -10,7 +10,6 @@ weight: 70
 livelib_book: "https://www.livelib.ru/book/1001474484"
 livelib_editions:
   - "https://www.livelib.ru/book/1000204927"
-  - "https://www.livelib.ru/book/1000317288"
   - "https://www.livelib.ru/book/1010123266"
 livelib_review: "https://www.livelib.ru/review/6390886"
 ---
